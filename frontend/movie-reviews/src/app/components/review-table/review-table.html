@@ -1,1 +1,32 @@
-<p>review-table works!</p>
+<section class="review-table">
+  <div class="search-bar-container">
+    <form class="search-bar" [formGroup]="searchForm">
+      <img
+        src="search.png"
+      />
+      <input
+        placeholder="Search..."
+        formControlName="searchValue"
+      />
+    </form>
+  </div>
+
+  <div class="table-header">
+    <label class="id">ID</label>
+    <label class="title">Title</label>
+    <label class="year">Year</label>
+    <label class="watched">Watched</label>
+    <label class="rating">Rating</label>
+  </div>
+
+  @for (row of rows(); track row.id) {
+    <div class="table-row">
+      <label class="id">{{ row.id }}</label>
+      <label class="title">{{ row.title }}</label>
+      <label class="year">{{ row.year }}</label>
+      <label class="watched">{{ row.watched | date: "dd MMM yyyy" }}</label>
+      <label class="rating">{{ row.rating }}</label>
+      <a>View</a>
+    </div>
+  }
+</section>

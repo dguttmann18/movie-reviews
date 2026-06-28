@@ -1,0 +1,102 @@
+.review-table {
+  display: flex;
+  flex-direction: column;
+  margin-top: 1rem;
+  border-radius: 1rem;
+  gap: 0.5rem;
+  box-shadow: 8px 8px 24px 2px #e8e4f6;
+}
+
+.search-bar-container {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  justify-content: end;
+}
+
+.search-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  //background-color: green;
+  justify-content: end;
+  width: fit-content;
+  border-radius: 0.5rem;
+}
+
+.search-bar input {
+  margin: 0;
+  border-radius: 0.5rem;
+  border: none;
+  padding: 0.5rem;
+  width: 25rem;
+  height: 1rem;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.search-bar input:focus {
+  outline: none;
+}
+
+.search-bar img {
+  width: 2rem;
+  height: 2rem;
+  padding: 0.01rem;
+  margin: 0;
+  border-radius: 0.5rem;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.table-header,
+.table-row {
+  display: grid;
+  grid-template-columns: 3rem 25rem 5rem 8rem 5rem 4rem;
+  gap: 0.5rem;
+  //padding: 0.5rem;
+  align-items: center;
+}
+
+.table-header {
+
+}
+
+.table-header label,
+.table-row  label {
+  box-shadow: 8px 8px 24px 2px #e8e4f6;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+}
+
+.table-header label {
+  text-decoration: underline;
+  background-color: gray;
+  font-weight: bold;
+  text-align: center;
+}
+
+a {
+  text-align: center;
+  color: blue;
+  cursor: pointer;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.id,
+.year,
+.watched,
+.rating {
+  text-align: right;
+}
+
+.title {
+  text-align: left;
+}
+
+.hidden {
+  display: none;
+}

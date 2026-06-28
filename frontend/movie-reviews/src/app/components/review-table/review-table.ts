@@ -1,9 +1,19 @@
-import { Component } from '@angular/core';
+import { Component, inject, input } from '@angular/core';
+import { MovieService } from '../../services/movies.service';
+import { MovieRow } from '../../models/movie-row.model';
+import { DatePipe, NgClass } from '@angular/common';
+import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-review-table',
-  imports: [],
+  imports: [DatePipe, NgClass, ReactiveFormsModule],
   templateUrl: './review-table.html',
   styleUrl: './review-table.scss',
 })
-export class ReviewTable {}
+export class ReviewTable {
+  headings = input.required<string[]>();
+  rows = input.required<MovieRow[]>();
+  searchForm: FormGroup = new FormGroup({
+    searchValue: new FormControl("")
+  });
+}
