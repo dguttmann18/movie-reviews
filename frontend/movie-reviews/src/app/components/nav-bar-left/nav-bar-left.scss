@@ -6,8 +6,6 @@
   width: 10rem;
   margin: 0;
   height: calc(91vh);
-  border: black solid 1px;
-  border-top: none;
 }
 
 .pages {
@@ -25,6 +23,10 @@
   width: 8rem;
   padding: 1rem;
   cursor: pointer;
+}
+
+.active-page {
+  background-color: gray;
 }
 
 .pages p:hover {

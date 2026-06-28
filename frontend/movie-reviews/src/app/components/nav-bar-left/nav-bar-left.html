@@ -1,9 +1,24 @@
 <section class="nav-bar-left">
 
   <div class="pages">
-    <p>Movies</p>
-    <p>Books</p>
-    <p>Plays</p>
+    <p
+      [ngClass]="{'active-page' : this.isActivePage('Movies')}"
+      (click)="changePage('Movies')"
+    >
+      Movies
+    </p>
+    <p
+      [ngClass]="{'active-page' : this.isActivePage('Plays')}"
+      (click)="changePage('Plays')"
+    >
+      Plays
+    </p>
+    <p
+      [ngClass]="{'active-page' : this.isActivePage('Books')}"
+      (click)="changePage('Books')"
+    >
+      Books
+    </p>
   </div>
 
   <div class="bottom-section">

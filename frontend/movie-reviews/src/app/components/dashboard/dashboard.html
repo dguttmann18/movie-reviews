@@ -1,0 +1,11 @@
+<section class="dashboard">
+  <div class="dashboard-title">
+    <label>{{ this.period() }}</label>
+  </div>
+
+  <div class="dashboard-cards">
+    @for (movieStatItem of movieStats(); track movieStatItem.statTitle) {
+      <app-dashboard-card [data]="movieStatItem"/>
+    }
+  </div>
+</section>
