@@ -1,0 +1,4 @@
+<section class="screen-center">
+  <app-nav-bar-left (currentPage)="changePage($event)"/>
+  <app-review-dashboard-screen [screenName]="this.currentPage"/>
+</section>
