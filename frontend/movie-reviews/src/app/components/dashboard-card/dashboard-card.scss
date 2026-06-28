@@ -1,7 +1,8 @@
 .dashboard-card {
   display: flex;
   flex-direction: row;
-  border: black solid 1px;
+  //border: black solid 1px;
+  box-shadow: 8px 8px 24px 2px #e8e4f6;
   border-radius: 10px;
   padding: 0.5rem;
   font-family: "AppleGothic";
