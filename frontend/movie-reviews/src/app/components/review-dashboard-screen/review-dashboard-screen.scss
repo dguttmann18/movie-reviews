@@ -15,3 +15,19 @@
   font-size: 2rem;
   font-family: "AppleGothic";
 }
+
+.toggle {
+  display: flex;
+  flex-direction: row;
+  justify-content: end;
+  padding: 1rem;
+}
+
+.toggle label {
+  color: blue;
+  cursor: pointer;
+}
+
+.toggle label:hover {
+  text-decoration: underline;
+}

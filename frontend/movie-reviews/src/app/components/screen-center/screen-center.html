@@ -1,4 +1,16 @@
 <section class="screen-center">
   <app-nav-bar-left (currentPage)="changePage($event)"/>
-  <app-review-dashboard-screen [screenName]="this.currentPage"/>
+
+  @if (onDashboard) {
+    <app-review-dashboard-screen
+      [screenName]="this.currentPage"
+      (newReviewSelected)="this.newReviewPage()"
+      (viewSelected)="viewReviewPage($event)"
+    />
+  } @else {
+    <app-edit-movie-review-page
+      (backSelected)="onBackSelected()"
+    />
+  }
+
 </section>

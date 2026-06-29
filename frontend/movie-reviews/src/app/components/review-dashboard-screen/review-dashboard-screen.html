@@ -1,9 +1,23 @@
 <section class="movie-screen">
   <h2 class="screen-title">{{ this.screenName() }}</h2>
 
-  <app-dashboard period="This month" [movieStats]="movieStats"/>
-  <app-dashboard period="This year" [movieStats]="movieStats"/>
-  <app-dashboard period="This lifetime" [movieStats]="movieStats"/>
 
-  <app-review-table [headings]="movieHeadings" [rows]="movieRows"/>
+  <div class="dashboard">
+    <div class="toggle">
+      <label (click)="toggleExpanded()">{{ this.toggleLabel }}</label>
+    </div>
+
+    @if (this.expanded) {
+      <app-dashboard period="This month" [movieStats]="movieStats"/>
+      <app-dashboard period="This year" [movieStats]="movieStats"/>
+      <app-dashboard period="This lifetime" [movieStats]="movieStats"/>
+    }
+  </div>
+
+
+  <app-review-table
+    [headings]="movieHeadings"
+    [rows]="movieRows"
+    (newReviewClicked)="onNewReviewSelected()"
+  />
 </section>

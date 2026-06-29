@@ -1,5 +1,7 @@
 <section class="review-table">
   <div class="search-bar-container">
+    <button (click)="this.newReviewSubmit()">New Review</button>
+
     <form class="search-bar" [formGroup]="searchForm">
       <img
         src="search.png"

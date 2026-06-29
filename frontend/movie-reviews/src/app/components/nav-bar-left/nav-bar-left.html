@@ -7,17 +7,40 @@
     >
       Movies
     </p>
+
     <p
       [ngClass]="{'active-page' : this.isActivePage('Plays')}"
       (click)="changePage('Plays')"
     >
       Plays
     </p>
+
     <p
       [ngClass]="{'active-page' : this.isActivePage('Books')}"
       (click)="changePage('Books')"
     >
       Books
+    </p>
+
+    <p
+      [ngClass]="{'active-page' : this.isActivePage('Watch List')}"
+      (click)="changePage('Watch List')"
+    >
+      Watch List
+    </p>
+
+    <p
+      [ngClass]="{'active-page' : this.isActivePage('Reading List')}"
+      (click)="changePage('Reading List')"
+    >
+      Reading List
+    </p>
+
+    <p
+      [ngClass]="{'active-page' : this.isActivePage('Theatre List')}"
+      (click)="changePage('Theatre List')"
+    >
+      Theatre List
     </p>
   </div>
 
