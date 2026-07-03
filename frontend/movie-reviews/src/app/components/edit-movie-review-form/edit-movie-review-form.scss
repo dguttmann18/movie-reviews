@@ -1,0 +1,40 @@
+.edit-movie-review-form {
+  box-shadow: 2px 2px 8px #e8e4f6;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  width: calc(100vw - 30rem);
+}
+
+.form-item {
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+}
+
+.form-btns {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding: 0.5rem;
+}
+
+.form-btns button {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+}
+
+.form-item input,
+.form-item textarea,
+.form-item select {
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+  border: 0;
+}
+
+.form-item textarea {
+  height: 10rem;
+}
+
+.form-item label {
+  padding: 0.1rem;
+}

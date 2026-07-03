@@ -1,6 +1,72 @@
 .nav-bar-top {
+  display: flex;
+  justify-content: center;
+  position: sticky;
+  top: 0;
   width: calc(100vw);
   height: calc(7vh);
-  //border: black solid 1px;
-  background-color: black;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  background-color: white;
+}
+
+
+.search-bar-container {
+  width: 49rem;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.search-bar-container button {
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  border: none;
+  background: lightgray;
+  box-shadow: 2px 2px 8px #e8e4f6;
+  cursor: pointer;
+  height: 2rem;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+.search-bar-container button:hover {
+  background: white;
+}
+
+.search-bar {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  //background-color: green;
+  justify-content: end;
+  width: fit-content;
+  height: 2rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+}
+
+.search-bar input {
+  margin: 0;
+  border-radius: 0.5rem;
+  border: none;
+  padding: 0.5rem;
+  width: 25rem;
+  height: 0.5rem;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+.search-bar input:focus {
+  outline: none;
+}
+
+.search-bar img {
+  width: 2rem;
+  height: 2rem;
+  padding: 0.01rem;
+  margin: 0;
+  border-radius: 0.5rem;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
 }

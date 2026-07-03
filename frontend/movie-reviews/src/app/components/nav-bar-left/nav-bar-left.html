@@ -1,25 +1,52 @@
 <section class="nav-bar-left">
 
-  <div class="pages">
-    <p
-      [ngClass]="{'active-page' : this.isActivePage('Movies')}"
-      (click)="changePage('Movies')"
-    >
-      Movies
-    </p>
-    <p
-      [ngClass]="{'active-page' : this.isActivePage('Plays')}"
-      (click)="changePage('Plays')"
-    >
-      Plays
-    </p>
-    <p
-      [ngClass]="{'active-page' : this.isActivePage('Books')}"
-      (click)="changePage('Books')"
-    >
-      Books
-    </p>
+  <!--  <div-->
+  <!--    [ngClass]="toggleOn ? 'toggle-section toggle-on' : 'toggle-section toggle-off'"]-->
+  <!--    (click)="toggle()"-->
+  <!--  >-->
+  <!--    <div class="toggle-wheel"></div>-->
+  <!--  </div>-->
+
+  <div class="top-section">
+    <div class="title-section">
+      <p class="heading">GuttRating</p>
+      <p class="body">Your perfect review assistant to store all those memories.</p>
+    </div>
+
+    <div class="pages">
+      <app-menu-item
+        img="dashboard.png"
+        text="Dashboard"
+        [activePage]="this.activePage"
+        (pageChange)="changePage($event)"
+      />
+      <app-menu-item
+        img="movies.png"
+        text="Movies"
+        [activePage]="this.activePage"
+        (pageChange)="changePage($event)"
+      />
+      <app-menu-item
+        img="books.png"
+        text="Books"
+        [activePage]="this.activePage"
+        (pageChange)="changePage($event)"
+      />
+      <app-menu-item
+        img="theatre.png"
+        text="Plays"
+        [activePage]="this.activePage"
+        (pageChange)="changePage($event)"
+      />
+      <app-menu-item
+        img="lists.png"
+        text="Lists"
+        [activePage]="this.activePage"
+        (pageChange)="changePage($event)"
+      />
+    </div>
   </div>
+
 
   <div class="bottom-section">
     <button>Logout</button>

@@ -1,0 +1,83 @@
+<section class="edit-movie-review-form">
+  <form formGroupName="reviewForm">
+    <div class="form-item">
+      <label>Title:</label>
+      <input
+        formControlName="title"
+      />
+    </div>
+
+    <div class="form-item">
+      <label>Year of Release:</label>
+      <input
+        formControlName="yearOfRelease"
+      />
+    </div>
+
+    <div class="form-item">
+      <label>Date of Viewing:</label>
+      <input
+        formControlName="dateOfViewing"
+        type="date"
+      />
+    </div>
+
+    <div class="form-item">
+      <label>Rating:</label>
+      <input
+        formControlName="rating"
+        type="number"
+        min="0"
+        max="10"
+      />
+    </div>
+
+    <div class="form-item">
+      <label for="company">Company:</label>
+      <input
+        formControlName="company"
+        type="text"
+        id="company"
+        name="company"
+        list="people"
+      >
+
+      <datalist id="people">
+        <option value="Chocolate">
+        <option value="Vanilla">
+        <option value="Strawberry">
+        <option value="Mint Chocolate Chip">
+      </datalist>
+
+    </div>
+
+    <div class="form-item">
+      <label for="location">Location:</label>
+      <input
+        formControlName="location"
+        type="text"
+        id="location"
+        name="location"
+        list="locations"
+      >
+
+      <datalist id="locations">
+        <option value="Chocolate">
+        <option value="Vanilla">
+        <option value="Strawberry">
+        <option value="Mint Chocolate Chip">
+      </datalist>
+
+    </div>
+
+    <div class="form-item">
+      <label>Review:</label>
+      <textarea formControlName="review"></textarea>
+    </div>
+
+    <div class="form-btns">
+      <button type="submit">Save</button>
+      <button>Clear</button>
+    </div>
+  </form>
+</section>

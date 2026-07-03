@@ -1,24 +1,30 @@
 import { Component, EventEmitter, output } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { isActive } from '@angular/router';
+import { PageType } from '../screen-center/screen-center';
+import { MenuItem } from '../menu-item/menu-item';
 
 @Component({
   selector: 'app-nav-bar-left',
-  imports: [NgClass],
+  imports: [NgClass, MenuItem],
   templateUrl: './nav-bar-left.html',
   styleUrl: './nav-bar-left.scss',
 })
 export class NavBarLeft {
-  activePage: string = 'Movies';
-  currentPage = output<string>();
+  activePage: PageType = 'Movies';
+  currentPage = output<PageType>();
+  toggleOn: boolean = false;
+
+  toggle(): void {
+    this.toggleOn = !this.toggleOn;
+  }
 
   isActivePage(pageName: string) {
     return this.activePage === pageName;
   }
 
-  changePage(pageName: string) {
+  changePage(pageName: PageType) {
     this.activePage = pageName;
     this.currentPage.emit(this.activePage);
   }
-
 }

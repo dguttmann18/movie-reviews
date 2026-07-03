@@ -2,40 +2,108 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background-color: lightgray;
-  width: 10rem;
-  margin: 0;
-  height: calc(91vh);
+  align-items: center;
+  background-color: #010132;
+  //background-color: white;
+  width: 15rem;
+  height: calc(100vh);
+  color: white;
 }
+
+.top-section {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.title-section {
+  border-bottom: solid 1px gray;
+  padding: 1rem;
+  background-color: navy;
+}
+
+.heading {
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.body {
+  font-size: 12px;
+}
+
+//.toggle-section {
+//  margin-top: 10rem;
+//  border: solid 1px white;
+//  width: 2.5rem;
+//  height: 1.2rem;
+//  border-radius: 2rem;
+//  display: flex;
+//  flex-direction: row;
+//}
+//
+//.toggle-off {
+//  background-color: white;
+//  justify-content: start;
+//}
+//
+//.toggle-on {
+//  background-color: lightgray;
+//  justify-content: end;
+//}
+//
+//.toggle-wheel {
+//  background-color: gray;
+//  height: 1.4rem;
+//  width: 1.4rem;
+//  border-radius: 100%;
+//  //padding: 0.2rem;
+//  translate: 0 -0.1rem;
+//}
 
 .pages {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  //justify-content: space-around;
-  height: 80%;
+  align-items: start;
   font-family: "AppleGothic";
-  width: 10rem;
+  margin-left: 0.5rem;
+  //width: 8rem;
+  //margin: 0 1.5rem;
+  //border: black solid 1px;
+  //border-radius: 1rem;
+  //margin-top: calc(7vh);
 }
 
-.pages p {
-  border: black solid 1px;
-  width: 8rem;
-  padding: 1rem;
-  cursor: pointer;
-}
+//.pages p {
+//  width: 8rem;
+//  padding: 1rem;
+//  cursor: pointer;
+//  margin-left: 1rem;
+//  //border: black solid 1px;
+//}
+//
+//img {
+//  width: 1rem;
+//  height: 1rem;
+//}
 
 .active-page {
-  background-color: gray;
+  color: blue;
+  text-decoration: underline;
 }
 
 .pages p:hover {
-  background-color: gray;
+  color: blue;
+  text-decoration: underline;
 }
 
 .bottom-section {
-  border: black solid 1px;
-  padding: 1rem;
+  //border: black solid 1px;
+  //padding: 1rem;
+  //width: 8rem;
+  //margin-left: 1rem;
+}
+
+.bottom-section button {
   width: 8rem;
 }
 

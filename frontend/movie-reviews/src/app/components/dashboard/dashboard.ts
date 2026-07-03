@@ -1,5 +1,5 @@
 import { Component, input } from '@angular/core';
-import {DashboardCard} from "../dashboard-card/dashboard-card";
+import { DashboardCard } from '../dashboard-card/dashboard-card';
 
 @Component({
   selector: 'app-dashboard',
