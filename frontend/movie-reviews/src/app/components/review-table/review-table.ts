@@ -14,13 +14,5 @@ export class ReviewTable {
   headings = input.required<string[]>();
   rows = input.required<MovieRow[]>();
 
-  newReviewClicked = output();
 
-  searchForm: FormGroup = new FormGroup({
-    searchValue: new FormControl("")
-  });
-
-  newReviewSubmit() {
-    this.newReviewClicked.emit();
-  }
 }

@@ -1,0 +1,10 @@
+<section
+  [ngClass]="this.isActivePage(text()) ? 'menu-item active-page' : 'menu-item'"
+  (click)="changePage()"
+>
+  <img [src]="this.img()">
+
+  <p>
+    {{ this.text() }}
+  </p>
+</section>

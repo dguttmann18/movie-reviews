@@ -1,0 +1,31 @@
+.menu-item {
+  display: flex;
+  flex-direction: row;
+  align-items: start;
+  width: 10rem;
+  padding: 1rem;
+  gap: 1rem;
+  cursor: pointer;
+  border-radius: 1rem;
+}
+
+.menu-item:hover {
+  background-color: #fcbf5b;
+}
+
+img {
+  width: 2rem;
+  height: 2rem;
+  background-color: white;
+  border-radius: 0.5rem;
+  padding: 0.5rem;
+}
+
+p {
+  align-self: center;
+}
+
+.active-page {
+  background-color: orange;
+  font-weight: bold;
+}
