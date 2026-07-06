@@ -1,12 +1,14 @@
 .menu-item {
   display: flex;
   flex-direction: row;
-  align-items: start;
-  width: 10rem;
+  align-items: center;
+  width: 19rem;
+  margin-bottom: 0.6rem;
   padding: 1rem;
   gap: 1rem;
   cursor: pointer;
   border-radius: 1rem;
+  transition: background-color 0.6s ease-in-out;
 }
 
 .menu-item:hover {

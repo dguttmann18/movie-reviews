@@ -8,10 +8,19 @@ import { PageType } from '../screen-center/screen-center';
 import { Footer } from '../footer/footer';
 import { NavBarTop } from '../nav-bar-top/nav-bar-top';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { SeachBar } from '../seach-bar/seach-bar';
 
 @Component({
   selector: 'app-review-dashboard-screen',
-  imports: [DashboardCard, Dashboard, ReviewTable, Footer, NavBarTop, ReactiveFormsModule],
+  imports: [
+    DashboardCard,
+    Dashboard,
+    ReviewTable,
+    Footer,
+    NavBarTop,
+    ReactiveFormsModule,
+    SeachBar,
+  ],
   templateUrl: './review-dashboard-screen.html',
   styleUrl: './review-dashboard-screen.scss',
 })
@@ -41,10 +50,6 @@ export class ReviewDashboardScreen {
   }
 
   newReviewClicked = output();
-
-  searchForm: FormGroup = new FormGroup({
-    searchValue: new FormControl(''),
-  });
 
   newReviewSubmit() {
     this.newReviewClicked.emit();
