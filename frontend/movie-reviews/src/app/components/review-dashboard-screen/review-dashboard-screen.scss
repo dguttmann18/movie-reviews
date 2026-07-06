@@ -1,19 +1,20 @@
 .movie-screen {
-  //background: linear-gradient(90deg,rgba(129, 230, 230, 1) 0%, rgba(87, 199, 133, 1) 50%, rgba(237, 221, 83, 1) 100%);
   background-color: #f5f7f9;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  align-content: center;
   align-items: center;
   margin: 0;
   padding: 0;
-  //width: calc(100vw - 32rem);
+  width: calc(100vw - 24rem);
   height: calc(100vh);
   overflow-x: hidden;
 }
 
 .screen-title {
-  width: 50rem;
+  margin-top: 2rem;
+  width: 51rem;
   font-size: 2rem;
   font-family: "AppleGothic";
   padding: 0.5rem 0;
@@ -25,7 +26,7 @@
   flex-direction: row;
   padding: 1rem 0;
   height: 2rem;
-  width: 50rem;
+  width: 51rem;
   justify-content: space-between;
 }
 
@@ -41,17 +42,6 @@
 
 .search-bar-container button:hover {
   background-color: #fcbf5b;
-}
-
-.search-bar {
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-end;
-
-}
-
-.search-bar input {
-  border-radius: 0.5rem;
 }
 
 .toggle {

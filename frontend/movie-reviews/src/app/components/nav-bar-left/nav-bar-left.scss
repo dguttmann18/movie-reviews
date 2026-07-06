@@ -4,8 +4,7 @@
   justify-content: space-between;
   align-items: center;
   background-color: #010132;
-  //background-color: white;
-  width: 15rem;
+  width: 24rem;
   height: calc(100vh);
   color: white;
 }
@@ -66,11 +65,6 @@
   align-items: start;
   font-family: "AppleGothic";
   margin-left: 0.5rem;
-  //width: 8rem;
-  //margin: 0 1.5rem;
-  //border: black solid 1px;
-  //border-radius: 1rem;
-  //margin-top: calc(7vh);
 }
 
 //.pages p {
@@ -94,13 +88,6 @@
 .pages p:hover {
   color: blue;
   text-decoration: underline;
-}
-
-.bottom-section {
-  //border: black solid 1px;
-  //padding: 1rem;
-  //width: 8rem;
-  //margin-left: 1rem;
 }
 
 .bottom-section button {
