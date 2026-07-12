@@ -31,6 +31,14 @@
   border: 0;
 }
 
+.company-list {
+  display: flex;
+  flex-direction: row;
+  height: 2rem;
+  margin-bottom: 1rem;
+  gap: 0.5rem;
+}
+
 .form-item textarea {
   height: 10rem;
 }

@@ -1,8 +1,30 @@
 import { Routes } from '@angular/router';
 import { ReviewDashboardScreen } from './components/review-dashboard-screen/review-dashboard-screen';
 import { EditMovieReviewPage } from './components/edit-movie-review-page/edit-movie-review-page';
+import { Dashboard } from './components/dashboard/dashboard';
 
 export const routes: Routes = [
-  // {path: '', component: ReviewDashboardScreen},
-  // {path: "movies/review/new", component: EditMovieReviewPage}
+  {
+    path: '',
+    redirectTo: 'dashboard',
+    pathMatch: 'full',
+  },
+  {
+    path: 'dashboard',
+    component: ReviewDashboardScreen,
+    data: {
+      screenName: 'Movies',
+    },
+  },
+  {
+    path: 'movies',
+    component: ReviewDashboardScreen,
+    data: {
+      screenName: 'Movies',
+    },
+  },
+  {
+    path: 'movies/new',
+    component: EditMovieReviewPage
+  }
 ];
