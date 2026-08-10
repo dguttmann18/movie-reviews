@@ -1,5 +1,5 @@
 <section class="edit-movie-review-form">
-  <form formGroupName="reviewForm">
+  <form [formGroup]="reviewForm">
     <div class="form-item">
       <label>Title:</label>
       <input
@@ -24,50 +24,78 @@
 
     <div class="form-item">
       <label>Rating:</label>
-      <input
-        formControlName="rating"
-        type="number"
-        min="0"
-        max="10"
-      />
+      <select>
+        <option>0</option>
+        <option>0.5</option>
+        <option>1</option>
+        <option>1.5</option>
+        <option>2</option>
+        <option>2.5</option>
+        <option>3</option>
+        <option>3.5</option>
+        <option>4</option>
+        <option>4.5</option>
+        <option>5</option>
+        <option>5.5</option>
+        <option>6</option>
+        <option>6.5</option>
+        <option>7</option>
+        <option>7.5</option>
+        <option>8</option>
+        <option>8.5</option>
+        <option>9</option>
+        <option>9.5</option>
+        <option>10</option>
+      </select>
     </div>
 
     <div class="form-item">
       <label for="company">Company:</label>
-      <input
-        formControlName="company"
-        type="text"
-        id="company"
-        name="company"
-        list="people"
+
+      <div class="option-tag-section">
+        @for (company of this.getCompanyData(); track company[0]) {
+          @if (!this.isChosenCompany(company)) {
+            <app-option-tag [name]="company" (selected)="addSelectedCompany($event)"/>
+          }
+        }
+      </div>
+
+      @for (companyName of this.reviewForm.controls["companyList"].value; track companyName) {
+        <div class="company-item">
+          <input
+            class="company-item-input"
+            disabled="true"
+            [value]="companyName"/>
+          <img
+            class="close-img"
+            src="close-img.png"
+            (click)="removeCompany(companyName)"
+          >
+        </div>
+      }
+
+      <form
+        [formGroup]="companyAddForm"
+        (ngSubmit)="submitNewCompanyName()"
       >
-
-      <datalist id="people">
-        <option value="Chocolate">
-        <option value="Vanilla">
-        <option value="Strawberry">
-        <option value="Mint Chocolate Chip">
-      </datalist>
-
+        <input
+          class="company-item-input"
+          placeholder="Enter a name..."
+          formControlName="name"
+        >
+      </form>
     </div>
 
     <div class="form-item">
       <label for="location">Location:</label>
-      <input
-        formControlName="location"
-        type="text"
-        id="location"
-        name="location"
-        list="locations"
-      >
-
-      <datalist id="locations">
-        <option value="Chocolate">
-        <option value="Vanilla">
-        <option value="Strawberry">
-        <option value="Mint Chocolate Chip">
-      </datalist>
-
+      <div class="option-tag-section">
+        @for (location of getLocationData(); track location[0]) {
+          @if(!this.isSpecifiedLocation(location)) {
+            <app-option-tag [name]="location" (selected)="setLocation($event)"/>
+          }
+        }
+      </div>
+      <input formControlName="location">
     </div>
 
     <div class="form-item">

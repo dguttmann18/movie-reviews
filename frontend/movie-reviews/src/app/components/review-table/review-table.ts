@@ -13,6 +13,4 @@ import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 export class ReviewTable {
   headings = input.required<string[]>();
   rows = input.required<MovieRow[]>();
-
-
 }
