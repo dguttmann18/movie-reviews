@@ -8,14 +8,7 @@
   </div>
 
   @for (row of rows(); track row.id) {
-    <div class="table-row">
-      <label class="id">{{ row.id }}</label>
-      <label class="title">{{ row.title }}</label>
-      <label class="year">{{ row.year }}</label>
-      <label class="watched">{{ row.watched | date: "dd MMM yyyy" }}</label>
-      <label class="rating">{{ row.rating }}</label>
-<!--      <a>View</a>-->
-    </div>
+    <app-review-row-item [row]="row" (selected)="this.seeReview(row.id)" />
   }
 
   @for (row of rows(); track row.id) {
@@ -36,7 +29,6 @@
       <label class="year">{{ row.year }}</label>
       <label class="watched">{{ row.watched | date: "dd MMM yyyy" }}</label>
       <label class="rating">{{ row.rating }}</label>
-<!--      <a>View</a>-->
     </div>
   }
 

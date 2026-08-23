@@ -17,4 +17,8 @@ export class MovieService {
   getRowData() {
     return movieRows;
   }
+
+  getReview(id: number) {
+
+  }
 }

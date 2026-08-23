@@ -1,0 +1,7 @@
+<div class="table-row" (click)="onSelected()">
+  <label class="id">{{ this.row().id }}</label>
+  <label class="title">{{ this.row().title }}</label>
+  <label class="year">{{ this.row().year }}</label>
+  <label class="watched">{{ this.row().watched | date: "dd MMM yyyy" }}</label>
+  <label class="rating">{{ this.row().rating }}</label>
+</div>

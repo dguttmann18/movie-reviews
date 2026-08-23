@@ -1,4 +1,4 @@
-import { MovieRow } from '../models/movie-row.model';
+import { MovieRow } from '../models/review.model';
 
 export const movieHeadings: string[] = [
   "ID",

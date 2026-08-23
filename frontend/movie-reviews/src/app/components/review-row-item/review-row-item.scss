@@ -1,0 +1,30 @@
+
+.table-row {
+  display: grid;
+  grid-template-columns: 3rem 30rem 5rem 8rem 5rem;
+  align-items: center;
+  border-top: orange solid 1px;
+  padding: 0;
+  cursor: pointer;
+  transition: background-color 0.3s ease-in-out;
+
+  label {
+    padding: 0.5rem;
+    border-right: solid 1px #fcbf5b;
+  }
+}
+
+.table-row:hover {
+  background-color: #fcbf5b;
+}
+
+.id,
+.year,
+.watched,
+.rating {
+  text-align: right;
+}
+
+.title {
+  text-align: left;
+}
