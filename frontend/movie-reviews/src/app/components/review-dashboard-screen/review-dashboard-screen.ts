@@ -1,7 +1,7 @@
 import { Component, inject, output } from '@angular/core';
 import { MovieService } from '../../services/movies.service';
 import { ReviewTable } from '../review-table/review-table';
-import { MovieRow } from '../../models/movie-row.model';
+import { MovieRow } from '../../models/review.model';
 import { Footer } from '../footer/footer';
 import { ReactiveFormsModule } from '@angular/forms';
 import { SeachBar } from '../seach-bar/seach-bar';
