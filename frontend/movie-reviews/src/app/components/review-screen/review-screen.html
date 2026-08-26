@@ -1,11 +1,68 @@
 <section class="review-screen">
-  <p>Movie Title</p>
-  <p>(2025)</p>
-  <p>6/10</p>
-  <p>Date of Viewing:</p>
-  <p>5 January 2026</p>
-  <p>Company:</p>
-  <p>Location:</p>
-  <p>Cavendish</p>
-  <p>Review:</p>
+  <div class="back-button">
+    <a (click)="onBackSelected()">← Back</a>
+  </div>
+
+
+  <div class="title-section">
+    <p class="title">The Odyssey</p>
+    <p class="year">(2026)</p>
+  </div>
+
+  <div class="main-section">
+    <div class="details">
+      <div class="section">
+        <img src="rating.png"/>
+
+        <div class="content">
+          <p class="heading">Rating:</p>
+          <p class="data-item">6.0/10</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <img src="calendar.png"/>
+
+        <div class="content">
+          <p class="heading">Date of Viewing:</p>
+          <p class="data-item">5 January 2026</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <img src="location.png"/>
+
+        <div class="content">
+          <p class="heading">Location:</p>
+          <p class="data-item">V&A Waterfront</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <img src="company.png"/>
+
+        <div class="content">
+          <p class="heading">Company:</p>
+          <p class="data-item">Carl</p>
+          <p class="data-item">Carl</p>
+          <p class="data-item">Carl</p>
+          <p class="data-item">Carl</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-section">
+      <p class="heading">Review:</p>
+      <p class="data-item">{{ this.review }}</p>
+    </div>
+  </div>
+
+
+
+
+
+
+
 </section>
+
+

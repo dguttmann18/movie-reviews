@@ -4,5 +4,11 @@
   margin: 0;
   padding: 0;
   background-color: #f5f7f9;
-  height: calc(93vh);
+}
+
+.main-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: calc(100vh);
 }
