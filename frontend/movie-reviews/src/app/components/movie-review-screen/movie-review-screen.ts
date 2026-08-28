@@ -3,12 +3,12 @@ import { Footer } from '../footer/footer';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-review-screen',
+  selector: 'app-movie-review-screen',
   imports: [Footer],
-  templateUrl: './review-screen.html',
-  styleUrl: './review-screen.scss',
+  templateUrl: './movie-review-screen.html',
+  styleUrl: './movie-review-screen.scss',
 })
-export class ReviewScreen {
+export class MovieReviewScreen {
   private router = inject(Router);
   backSelected = output();
 

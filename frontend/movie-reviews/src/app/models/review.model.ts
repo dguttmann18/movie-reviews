@@ -6,13 +6,12 @@ export interface MovieRow {
   rating: number;
 }
 
-export interface Review {
+export interface MovieReview {
   title: string;
   yearOfRelease: number;
   dateOfViewing: Date;
   rating: number;
   companyList: string[];
-  company: string;
   location: string;
   review: string;
 }
