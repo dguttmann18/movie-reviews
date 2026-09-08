@@ -1,0 +1,33 @@
+<section class="movie-screen">
+<!--  <app-nav-bar-top/>-->
+  <div class="screen-title">
+    <h2>Movies</h2>
+  </div>
+
+  <div class="search-bar-container">
+    <button (click)="this.newReviewSubmit()">+ New Review</button>
+    <app-seach-bar/>
+  </div>
+
+  <div class="search-bar-container">
+    <app-toggle
+      label="Show Information: "
+      [initialValue]="true"
+      (value)="this.toggleShowInformation($event)"
+    />
+  </div>
+
+  <div class="movie-review-card-container">
+    @for(movie of this.movieReviews; track movie.title) {
+      <app-movie-review-card
+        [data]="movie"
+        [informationVisible]="this.showInformation"
+      />
+    }
+  </div>
+
+<!--  <app-review-table-->
+<!--    [headings]="movieHeadings"-->
+<!--    [rows]="movieRows"-->
+<!--  />-->
+</section>

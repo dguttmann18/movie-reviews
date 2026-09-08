@@ -7,6 +7,7 @@ export interface MovieRow {
 }
 
 export interface MovieReview {
+  movieId: number;
   title: string;
   yearOfRelease: number;
   dateOfViewing: Date;

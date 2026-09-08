@@ -1,5 +1,5 @@
 import { Component, inject, input, output } from '@angular/core';
-import { Footer } from '../footer/footer';
+import { Footer } from '../../shared/footer/footer';
 import { Router } from '@angular/router';
 
 @Component({

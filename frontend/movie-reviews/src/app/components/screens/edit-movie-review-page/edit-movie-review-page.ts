@@ -1,13 +1,13 @@
-import { Component, inject, input, output } from '@angular/core';
-import {Dashboard} from "../dashboard/dashboard";
-import {ReviewTable} from "../review-table/review-table";
-import { EditMovieReviewForm } from '../edit-movie-review-form/edit-movie-review-form';
+import { Component, ElementRef, HostListener, ViewChild, inject, input, output } from '@angular/core';
+import {Dashboard} from "../../dashboard/dashboard";
+import {ReviewTable} from "../../review-table/review-table";
+import { EditMovieReviewForm } from '../../edit-movie-review-form/edit-movie-review-form';
 import { Router } from '@angular/router';
-import { Footer } from '../footer/footer';
-import { MovieReview } from '../../models/review.model';
+import { Footer } from '../../shared/footer/footer';
+import { MovieReview } from '../../../models/review.model';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { OptionTag } from '../option-tag/option-tag.component';
-import { MovieReviewsService } from '../../services/movie-reviews.service';
+import { OptionTag } from '../../option-tag/option-tag.component';
+import { MovieReviewsService } from '../../../services/movie-reviews.service';
 
 @Component({
   selector: 'app-edit-movie-review-page',
@@ -102,7 +102,35 @@ export class EditMovieReviewPage {
     return this.reviewForm.controls.companyList.value?.includes(company);
   }
 
-  isSpecifiedLocation(location: string) {
-    return this.reviewForm.controls.location.value === location;
+  locationDropdownOpen = false;
+
+  @ViewChild('locationWrapper') locationWrapper?: ElementRef<HTMLElement>;
+
+  openLocationDropdown() {
+    this.locationDropdownOpen = true;
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(event: MouseEvent) {
+    if (!this.locationDropdownOpen) {
+      return;
+    }
+    const clickedInsideWrapper = this.locationWrapper?.nativeElement.contains(event.target as Node);
+    if (!clickedInsideWrapper) {
+      this.locationDropdownOpen = false;
+    }
+  }
+
+  selectLocation(location: string) {
+    this.setLocation(location);
+    this.locationDropdownOpen = false;
+  }
+
+  getFilteredLocations(): string[] {
+    const query = (this.reviewForm.controls.location.value || '').trim().toLowerCase();
+    if (!query) {
+      return this.getLocationData();
+    }
+    return this.getLocationData().filter((location) => location.toLowerCase().includes(query));
   }
 }

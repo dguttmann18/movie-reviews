@@ -7,9 +7,10 @@
   align-items: center;
   margin: 0;
   padding: 0;
-  width: calc(100vw - 24rem);
-  height: calc(100vh);
+  width: calc(88vw);
+  min-height: calc(80vh);
   overflow-x: hidden;
+  gap: 1rem;
 }
 
 .screen-title {
@@ -58,4 +59,11 @@
 
 .toggle label:hover {
   text-decoration: underline;
+}
+
+.movie-review-card-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
 }

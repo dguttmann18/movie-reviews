@@ -11,5 +11,7 @@
   flex-direction: column;
   justify-content: space-between;
   height: calc(100vh);
-  width: calc(88vw);
+  //width: calc(88vw);
+  width: calc(100vw - 18rem);
+  margin-left: 18rem;
 }

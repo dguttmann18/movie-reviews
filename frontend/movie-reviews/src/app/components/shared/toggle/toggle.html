@@ -1,0 +1,16 @@
+<section class="toggle">
+  <label>{{ this.label() }}</label>
+  @if (this.active) {
+    <div class="toggle-outside-right" (click)="toggleActive()">
+      <div class="wheel-right">
+
+      </div>
+    </div>
+  } @else {
+    <div class="toggle-outside-left" (click)="toggleActive()">
+      <div class="wheel-left">
+
+      </div>
+    </div>
+  }
+</section>

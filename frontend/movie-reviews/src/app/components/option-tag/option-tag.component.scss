@@ -2,7 +2,10 @@
   background-color: lightgray;
   border-radius: 0.5rem;
   padding: 0.4rem;
-  //width: fit-content;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
 }
 
 .option-tag,

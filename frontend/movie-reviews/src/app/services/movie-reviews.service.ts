@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { companies, locations } from '../data/movie-review.data';
+import { companies, locations, movieReviews } from '../data/movie-review.data';
 
 @Injectable({
   providedIn: 'root',
@@ -12,4 +12,6 @@ export class MovieReviewsService {
   getLocations() {
     return locations;
   }
+
+
 }
