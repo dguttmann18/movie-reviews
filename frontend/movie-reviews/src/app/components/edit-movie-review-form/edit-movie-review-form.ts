@@ -1,11 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { OptionTag } from '../option-tag/option-tag.component';
-import { MovieReviewsService } from '../../services/movie-reviews.service';
 
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MovieService } from '../../services/movie.service';
 
 @Component({
   selector: 'app-edit-movie-review-form',
@@ -21,7 +21,7 @@ import { MatInputModule } from '@angular/material/input';
   styleUrl: './edit-movie-review-form.scss',
 })
 export class EditMovieReviewForm {
-  private movieReviewService = inject(MovieReviewsService);
+  private movieService = inject(MovieService);
 
   reviewForm = new FormGroup({
     title: new FormControl<string>(''),
@@ -52,11 +52,11 @@ export class EditMovieReviewForm {
   }
 
   getCompanyData() {
-    return this.movieReviewService.getCompany();
+    return this.movieService.getCompany();
   }
 
   getLocationData() {
-    return this.movieReviewService.getLocations();
+    return this.movieService.getLocations();
   }
 
   getCompany(): string[] {

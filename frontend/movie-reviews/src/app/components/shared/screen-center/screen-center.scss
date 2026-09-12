@@ -1,0 +1,17 @@
+.screen-center {
+  display: flex;
+  flex-direction: row;
+  margin: 0;
+  padding: 0;
+  background-color: #f5f7f9;
+}
+
+.main-section {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: calc(100vh);
+  //width: calc(88vw);
+  width: calc(100vw - 18rem);
+  margin-left: 18rem;
+}

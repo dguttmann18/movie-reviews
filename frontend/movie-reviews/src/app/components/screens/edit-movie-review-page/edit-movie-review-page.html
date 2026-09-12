@@ -1,0 +1,170 @@
+<section class="edit-movie-screen">
+  <div class="back-button">
+    <a (click)="onBackSelected()">← Back</a>
+  </div>
+
+  <form [formGroup]="reviewForm" (ngSubmit)="saveReview()">
+    <div class="main-section">
+      <div class="details-section">
+        <div class="single-section">
+          <img src="movies.png" class="icon"/>
+
+          <div class="content">
+            <p>Title:</p>
+            <input
+              class="title-input"
+              type="text"
+              formControlName="title"
+            />
+          </div>
+
+        </div>
+
+        <div class="double-section">
+          <div class="section">
+            <img src="clock.png" class="icon"/>
+
+            <div class="content">
+              <p class="heading">Year of Release:</p>
+              <input
+                type="number"
+                formControlName="yearOfRelease"
+              />
+            </div>
+          </div>
+
+          <div class="section">
+            <img src="rating.png" class="icon"/>
+
+            <div class="content">
+              <p class="heading">Rating:</p>
+              <select formControlName="rating">
+                <option [value]="0">0</option>
+                <option [value]="0.5">0.5</option>
+                <option [value]="1">1</option>
+                <option [value]="1.5">1.5</option>
+                <option [value]="2">2</option>
+                <option [value]="2.5">2.5</option>
+                <option [value]="3">3</option>
+                <option [value]="3.5">3.5</option>
+                <option [value]="4">4</option>
+                <option [value]="4.5">4.5</option>
+                <option [value]="5">5</option>
+                <option [value]="5.5">5.5</option>
+                <option [value]="6">6</option>
+                <option [value]="6.5">6.5</option>
+                <option [value]="7">7</option>
+                <option [value]="7.5">7.5</option>
+                <option [value]="8">8</option>
+                <option [value]="8.5">8.5</option>
+                <option [value]="9">9</option>
+                <option [value]="9.5">9.5</option>
+                <option [value]="10">10</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="single-section">
+          <img src="calendar.png" class="icon"/>
+
+          <div class="content">
+            <p class="heading">Date of Viewing:</p>
+            <input
+              type="date"
+              formControlName="dateOfViewing"
+            />
+          </div>
+        </div>
+
+        <div class="single-section location-section">
+          <img src="location.png" class="icon"/>
+
+          <div class="content">
+            <p class="heading">Location:</p>
+
+            <div class="location-autocomplete" #locationWrapper>
+              <input
+                class="location-input"
+                type="text"
+                placeholder="Type or choose a location..."
+                autocomplete="off"
+                formControlName="location"
+                (focus)="openLocationDropdown()"
+                (input)="openLocationDropdown()"
+              />
+
+              @if (locationDropdownOpen && getFilteredLocations().length > 0) {
+                <ul class="location-dropdown">
+                  @for (location of getFilteredLocations(); track location) {
+                    <li (mousedown)="selectLocation(location)">{{ location }}</li>
+                  }
+                </ul>
+              }
+            </div>
+          </div>
+        </div>
+
+        <div class="company-section">
+          <img src="company.png" class="icon"/>
+
+          <div class="company-fields">
+            <div class="selected-names-section">
+              <p>Company:</p>
+
+              <form
+                [formGroup]="companyAddForm"
+                (ngSubmit)="submitNewCompanyName()"
+              >
+                <input
+                  class="company-item-input"
+                  placeholder="Enter a name..."
+                  formControlName="name"
+                >
+              </form>
+            </div>
+
+            <div class="company-lists">
+              <div class="selected-names-scroll-section">
+                @for (companyName of this.reviewForm.controls["companyList"].value; track companyName) {
+                  <div class="company-item">
+                    <input
+                      class="company-item-input"
+                      disabled="true"
+                      [value]="companyName"/>
+                    <img
+                      class="close-img"
+                      src="close-img.png"
+                      (click)="removeCompany(companyName)"
+                    >
+                  </div>
+                }
+              </div>
+
+              <div class="option-tag-section">
+                @for (company of this.getCompanyData(); track company[0]) {
+                  @if (!this.isChosenCompany(company)) {
+                    <app-option-tag [name]="company" (selected)="addSelectedCompany($event)"/>
+                  }
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="review-section">
+        <p class="heading">Review:</p>
+        <textarea formControlName="review"></textarea>
+      </div>
+    </div>
+
+    <div class="bottom-section">
+      <button type="submit" class="save-btn">
+        <img src="accept.png">
+        <label>Save</label>
+      </button>
+    </div>
+  </form>
+
+</section>

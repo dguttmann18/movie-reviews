@@ -6,13 +6,13 @@ export interface MovieRow {
   rating: number;
 }
 
-export interface Review {
-  title: string;
-  yearOfRelease: number;
-  dateOfViewing: Date;
-  rating: number;
-  companyList: string[];
-  company: string;
-  location: string;
-  review: string;
+export interface MovieReview {
+  movieId: number;
+  title: string | undefined;
+  yearOfRelease: number | undefined;
+  dateOfViewing: string | undefined;
+  rating: number | undefined;
+  companyList: string[] | undefined;
+  location: string | undefined;
+  review: string | undefined;
 }

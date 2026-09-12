@@ -1,0 +1,76 @@
+.movie-review-card {
+  background-color: white;
+  width: calc(30vw);
+  height: auto;
+  padding: 1rem;
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.3);
+  border-left: black solid 5px;
+}
+
+.top-section {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.title {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem;
+
+  h3 {
+    font-weight: bolder;
+  }
+}
+
+.icon {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.drop-down-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  cursor: pointer;
+}
+
+.data-container {
+  margin-top: 0.5rem;
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  justify-content: space-between;
+}
+
+.data-section {
+  display: flex;
+  flex-direction: row;
+  gap: calc(0.5vw);
+  align-items: center;
+}
+
+.data-icon {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.command-icon-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.company-card {
+  background-color: #fcbf5b;
+  border-radius: 1rem;
+  padding: 0.4rem;
+}
+
+.review-section {
+  padding: 1rem;
+  border: solid lightgray 1px;
+  margin-top: 1rem;
+  border-radius: 1rem;
+}

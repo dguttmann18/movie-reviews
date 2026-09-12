@@ -1,5 +1,5 @@
 import { Component, inject, input, output } from '@angular/core';
-import { MovieService } from '../../services/movies.service';
+import { MovieService } from '../../services/movie.service';
 import { MovieRow } from '../../models/review.model';
 import { DatePipe, NgClass } from '@angular/common';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';

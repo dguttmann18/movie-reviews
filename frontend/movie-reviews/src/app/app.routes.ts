@@ -1,8 +1,7 @@
 import { Routes } from '@angular/router';
-import { ReviewDashboardScreen } from './components/review-dashboard-screen/review-dashboard-screen';
-import { EditMovieReviewPage } from './components/edit-movie-review-page/edit-movie-review-page';
-import { Dashboard } from './components/dashboard/dashboard';
-import { ReviewScreen } from './components/review-screen/review-screen';
+import { MovieReviewDashboardScreen } from './components/screens/movie-review-dashboard-screen/movie-review-dashboard-screen';
+import { EditMovieReviewPage } from './components/screens/edit-movie-review-page/edit-movie-review-page';
+import { movieReviewResolver } from './resolvers/movie-review.resolver';
 
 export const routes: Routes = [
   {
@@ -12,24 +11,27 @@ export const routes: Routes = [
   },
   {
     path: 'dashboard',
-    component: ReviewDashboardScreen,
+    component: MovieReviewDashboardScreen,
     data: {
       screenName: 'Movies',
     },
   },
   {
     path: 'movies',
-    component: ReviewDashboardScreen,
+    component: MovieReviewDashboardScreen,
     data: {
       screenName: 'Movies',
     },
   },
   {
     path: 'movies/new',
-    component: EditMovieReviewPage
+    component: EditMovieReviewPage,
   },
   {
     path: 'movies/:id',
-    component: ReviewScreen
-  }
+    component: EditMovieReviewPage,
+    resolve: {
+      data: movieReviewResolver,
+    },
+  },
 ];

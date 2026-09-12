@@ -12,6 +12,7 @@
   grid-template-columns: 3rem 30rem 5rem 8rem 5rem;
   align-items: center;
 }
+
 .table-row {
   border-top: orange solid 1px;
   padding: 0;
@@ -27,19 +28,20 @@
   background-color: orange;
   border-top-right-radius: 0.5rem;
   border-top-left-radius: 0.5rem;
+
+  label {
+    text-decoration: underline;
+    font-weight: bold;
+    text-align: center;
+    margin-top: 0;
+  }
+
 }
 
 .table-header label,
 .table-row label {
   padding: 0.5rem;
   border-right: solid 1px #fcbf5b;
-}
-
-.table-header label {
-  text-decoration: underline;
-  font-weight: bold;
-  text-align: center;
-  margin-top: 0;
 }
 
 a {
