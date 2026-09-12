@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { MovieReviewDashboardScreen } from './components/screens/movie-review-dashboard-screen/movie-review-dashboard-screen';
 import { EditMovieReviewPage } from './components/screens/edit-movie-review-page/edit-movie-review-page';
-import { MovieReviewScreen } from './components/screens/movie-review-screen/movie-review-screen';
+import { movieReviewResolver } from './resolvers/movie-review.resolver';
 
 export const routes: Routes = [
   {
@@ -30,5 +30,8 @@ export const routes: Routes = [
   {
     path: 'movies/:id',
     component: EditMovieReviewPage,
+    resolve: {
+      data: movieReviewResolver,
+    },
   },
 ];

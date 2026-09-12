@@ -8,11 +8,11 @@ export interface MovieRow {
 
 export interface MovieReview {
   movieId: number;
-  title: string;
-  yearOfRelease: number;
-  dateOfViewing: Date;
-  rating: number;
-  companyList: string[];
-  location: string;
-  review: string;
+  title: string | undefined;
+  yearOfRelease: number | undefined;
+  dateOfViewing: string | undefined;
+  rating: number | undefined;
+  companyList: string[] | undefined;
+  location: string | undefined;
+  review: string | undefined;
 }

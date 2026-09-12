@@ -1,5 +1,5 @@
 import { Component, inject, output } from '@angular/core';
-import { MovieService } from '../../../services/movies.service';
+import { MovieService } from '../../../services/movie.service';
 import { MovieReview } from '../../../models/review.model';
 import { ReactiveFormsModule } from '@angular/forms';
 import { SeachBar } from '../../shared/seach-bar/seach-bar';
