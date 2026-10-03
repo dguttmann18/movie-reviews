@@ -1,11 +1,14 @@
-package movie_reviews.dto;
+package movie_reviews.dto.response;
 
 import lombok.Data;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Data
-public class MovieReviewRequest {
+public class MovieReviewResponse {
+
+  private Long movieReviewId;
 
   private String title;
 
@@ -17,7 +20,7 @@ public class MovieReviewRequest {
 
   private String location;
 
-  private String[] company;
+  private List<String> company;
 
   private String review;
 

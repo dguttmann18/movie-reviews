@@ -15,11 +15,6 @@ import java.util.Set;
 @Table(name = "movie_reviews")
 public class MovieReview extends BaseEntity {
 
-  @Id
-  @GeneratedValue(strategy = GenerationType.IDENTITY)
-  @Column(name = "movie_review_id")
-  private Long movieReviewId;
-
   private String title;
 
   private String year;

@@ -1,9 +1,11 @@
 package movie_reviews.web.controller;
 
 import lombok.AllArgsConstructor;
-import movie_reviews.dto.MovieReviewRequest;
-import movie_reviews.dto.MovieReviewResponse;
+import movie_reviews.dto.request.MovieReviewRequest;
+import movie_reviews.dto.response.MovieReviewResponse;
 import movie_reviews.mapper.MovieReviewMapper;
+import movie_reviews.service.CompanyService;
+import movie_reviews.service.LocationService;
 import movie_reviews.service.MovieReviewService;
 import org.springframework.web.bind.annotation.*;
 
@@ -16,6 +18,10 @@ public class MovieReviewController {
 
   private final MovieReviewService movieReviewService;
 
+  private final CompanyService companyService;
+
+  private final LocationService locationService;
+
   private final MovieReviewMapper movieReviewMapper;
 
   @GetMapping("/{id}")
@@ -23,14 +29,19 @@ public class MovieReviewController {
     return movieReviewMapper.toResponse(movieReviewService.getReview(id));
   }
 
+  @PatchMapping("/delete/{id}")
+  public void deleteReview(@PathVariable Long id) {
+    movieReviewService.deleteReview(id);
+  }
+
   @GetMapping("/locations")
   public List<String> getAllLocations() {
-    return movieReviewService.getAllLocations();
+    return locationService.getAllActiveLocations();
   }
 
   @GetMapping("/company")
   public List<String> getAllCompany() {
-    return movieReviewService.getAllCompany();
+    return companyService.getAllActiveCompany();
   }
 
   @PostMapping("/new")
@@ -41,6 +52,16 @@ public class MovieReviewController {
   @PatchMapping("/update/{id}")
   public MovieReviewResponse updateReview(@PathVariable Long id, @RequestBody MovieReviewRequest request) {
     return movieReviewMapper.toResponse(movieReviewService.updateReview(id, request));
+  }
+
+  @GetMapping("/all")
+  public List<MovieReviewResponse> getAllReviews() {
+    return movieReviewMapper.toResponseList(movieReviewService.getAllReviews());
+  }
+
+  @GetMapping("all/{value}")
+  public List<MovieReviewResponse> getAllReviewsContaining(@PathVariable String value) {
+    return movieReviewMapper.toResponseList(movieReviewService.getReviewsContaining(value));
   }
 
 }

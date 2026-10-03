@@ -4,15 +4,13 @@ import lombok.AllArgsConstructor;
 import movie_reviews.domain.Company;
 import movie_reviews.domain.Location;
 import movie_reviews.domain.MovieReview;
-import movie_reviews.dto.MovieReviewRequest;
-import movie_reviews.dto.MovieReviewResponse;
+import movie_reviews.dto.request.MovieReviewRequest;
+import movie_reviews.dto.response.MovieReviewResponse;
 import movie_reviews.repository.CompanyRepository;
 import movie_reviews.repository.LocationRepository;
 import org.springframework.stereotype.Component;
 
-import java.util.Arrays;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Component
@@ -35,7 +33,7 @@ public class MovieReviewMapper {
 
   public MovieReviewResponse toResponse(MovieReview review) {
     MovieReviewResponse response = new MovieReviewResponse();
-    response.setMovieReviewId(review.getMovieReviewId());
+    response.setMovieReviewId(review.getId());
     response.setTitle(review.getTitle());
     response.setYear(review.getYear());
     response.setDateOfViewing(review.getDateOfViewing());
@@ -46,6 +44,16 @@ public class MovieReviewMapper {
       .collect(Collectors.toList()));
     response.setReview(review.getReview());
     return response;
+  }
+
+  public List<MovieReviewResponse> toResponseList(List<MovieReview> reviews) {
+    List<MovieReviewResponse> responses = new ArrayList<>();
+
+    for (MovieReview review : reviews) {
+      responses.add(toResponse(review));
+    }
+
+    return responses;
   }
 
   private void applyRequest(MovieReview review, MovieReviewRequest request) {

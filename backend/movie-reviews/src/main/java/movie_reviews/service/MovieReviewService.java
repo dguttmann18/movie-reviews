@@ -1,10 +1,9 @@
 package movie_reviews.service;
 
 import movie_reviews.domain.MovieReview;
-import movie_reviews.dto.MovieReviewRequest;
+import movie_reviews.dto.request.MovieReviewRequest;
 
 import java.util.List;
-import java.util.Set;
 
 public interface MovieReviewService {
 
@@ -20,7 +19,4 @@ public interface MovieReviewService {
 
   public List<MovieReview> getReviewsContaining(String value);
 
-  public List<String> getAllCompany();
-
-  public List<String> getAllLocations();
 }
