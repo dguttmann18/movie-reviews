@@ -18,7 +18,7 @@ export const locations: string[] = [
 
 export const movieReviews: MovieReview[] = [
   {
-    movieId: 1,
+    id: 1,
     title: 'Midnight Signal',
     yearOfRelease: 2024,
     dateOfViewing: '2026-01-14',
@@ -45,7 +45,7 @@ export const movieReviews: MovieReview[] = [
       'A late narrative pivot leans briefly into quirky, Napoleon Dynamite-style humour before shifting into the poignant emotional weight reminiscent of The Fault in Our Stars. Though the transition borders on gimmicky, it never derails the film’s momentum. Ultimately, Sunny Dancer is a heartfelt, life-affirming character portrait that captures the fragility of life, the beauty of the present and the vital importance of human connection.',
   },
   {
-    movieId: 2,
+    id: 2,
     title: 'The Last Horizon',
     yearOfRelease: 2023,
     dateOfViewing: '2026-02-03',
@@ -56,7 +56,7 @@ export const movieReviews: MovieReview[] = [
       'Beautiful visuals and an ambitious story, although the middle section feels a little slow.',
   },
   {
-    movieId: 3,
+    id: 3,
     title: 'Paper Moons',
     yearOfRelease: 2025,
     dateOfViewing: '2026-02-18',
@@ -66,7 +66,7 @@ export const movieReviews: MovieReview[] = [
     review: 'A charming character-driven drama with memorable performances and plenty of warmth.',
   },
   {
-    movieId: 4,
+    id: 4,
     title: 'Neon District',
     yearOfRelease: 2022,
     dateOfViewing: '2026-03-01',
@@ -77,7 +77,7 @@ export const movieReviews: MovieReview[] = [
       'Stylish and energetic, but the plot relies a bit too heavily on familiar science-fiction ideas.',
   },
   {
-    movieId: 5,
+    id: 5,
     title: 'Echoes of Summer',
     yearOfRelease: 2024,
     dateOfViewing: '2026-03-12',
@@ -88,7 +88,7 @@ export const movieReviews: MovieReview[] = [
       'A beautiful coming-of-age story that manages to be nostalgic without becoming sentimental.',
   },
   {
-    movieId: 6,
+    id: 6,
     title: 'Clockwork Hearts',
     yearOfRelease: 2025,
     dateOfViewing: '2026-03-27',
@@ -99,7 +99,7 @@ export const movieReviews: MovieReview[] = [
       'Inventive, funny and genuinely moving. One of those films that gets better the more you think about it.',
   },
   {
-    movieId: 7,
+    id: 7,
     title: 'Seven Miles North',
     yearOfRelease: 2021,
     dateOfViewing: '2026-04-08',
@@ -110,7 +110,7 @@ export const movieReviews: MovieReview[] = [
       'A solid adventure film with some great scenery, though the characters could have used more development.',
   },
   {
-    movieId: 8,
+    id: 8,
     title: 'Static Dreams',
     yearOfRelease: 2023,
     dateOfViewing: '2026-04-21',
@@ -121,7 +121,7 @@ export const movieReviews: MovieReview[] = [
       'The concept is interesting, but the uneven dialogue and rushed conclusion hold it back.',
   },
   {
-    movieId: 9,
+    id: 9,
     title: 'The Orchard House',
     yearOfRelease: 2020,
     dateOfViewing: '2026-05-05',
@@ -132,7 +132,7 @@ export const movieReviews: MovieReview[] = [
       'A quiet and thoughtful family drama with gorgeous cinematography and a wonderful soundtrack.',
   },
   {
-    movieId: 10,
+    id: 10,
     title: 'Orbitfall',
     yearOfRelease: 2025,
     dateOfViewing: '2026-05-19',
@@ -142,7 +142,7 @@ export const movieReviews: MovieReview[] = [
     review: 'Big ideas, spectacular effects and a surprisingly intimate story at its core.',
   },
   {
-    movieId: 11,
+    id: 11,
     title: 'Laughing in Reverse',
     yearOfRelease: 2022,
     dateOfViewing: '2026-06-02',
@@ -153,7 +153,7 @@ export const movieReviews: MovieReview[] = [
       'An entertaining comedy with a few genuinely hilarious moments, even if some jokes miss the mark.',
   },
   {
-    movieId: 12,
+    id: 12,
     title: 'Ashes Underwater',
     yearOfRelease: 2024,
     dateOfViewing:'2026-06-17',
@@ -164,7 +164,7 @@ export const movieReviews: MovieReview[] = [
       "Moody, mysterious and beautifully shot. The slow pace won't suit everyone, but it worked for me.",
   },
   {
-    movieId: 13,
+    id: 13,
     title: "Tomorrow's Map",
     yearOfRelease: 2023,
     dateOfViewing: '2026-07-04',
@@ -174,7 +174,7 @@ export const movieReviews: MovieReview[] = [
     review: 'A fun time-travel adventure with an entertaining premise and a few clever twists.',
   },
   {
-    movieId: 14,
+    id: 14,
     title: 'Glass Rivers',
     yearOfRelease: 2025,
     dateOfViewing: '2026-07-16',
@@ -185,7 +185,7 @@ export const movieReviews: MovieReview[] = [
       'Gorgeous and melancholic, with excellent performances and a story that stays with you.',
   },
   {
-    movieId: 15,
+    id: 15,
     title: 'The Forgotten Frequency',
     yearOfRelease: 2021,
     dateOfViewing: '2026-08-01',
@@ -195,7 +195,7 @@ export const movieReviews: MovieReview[] = [
     review: 'An intriguing mystery that unfortunately loses focus in the final act.',
   },
   {
-    movieId: 16,
+    id: 16,
     title: 'Wildflower Season',
     yearOfRelease: 2024,
     dateOfViewing: '2026-08-14',
@@ -206,7 +206,7 @@ export const movieReviews: MovieReview[] = [
       'Wonderful from beginning to end. Beautifully written, perfectly cast and surprisingly funny.',
   },
   {
-    movieId: 17,
+    id: 17,
     title: 'Concrete Skies',
     yearOfRelease: 2022,
     dateOfViewing: '2026-08-20',
@@ -216,7 +216,7 @@ export const movieReviews: MovieReview[] = [
     review: 'A gritty urban drama with strong cinematography and an impressive lead performance.',
   },
   {
-    movieId: 18,
+    id: 18,
     title: 'Stars Beyond the Sea',
     yearOfRelease: 2025,
     dateOfViewing: '2026-08-27',

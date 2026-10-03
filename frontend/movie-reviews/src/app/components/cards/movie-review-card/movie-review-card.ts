@@ -22,6 +22,6 @@ export class MovieReviewCard {
   }
 
   editMovie() {
-    this.router.navigate(['/movies/', this.data().movieId]);
+    this.router.navigate(['/movies/', this.data().id]);
   }
 }

@@ -13,7 +13,7 @@ import java.util.List;
 
 @AllArgsConstructor
 @RestController
-@RequestMapping("/movie")
+@RequestMapping("api/movie")
 public class MovieReviewController {
 
   private final MovieReviewService movieReviewService;

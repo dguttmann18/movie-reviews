@@ -1,5 +1,6 @@
 package movie_reviews.dto.request;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
 
 import java.time.LocalDate;
@@ -9,7 +10,7 @@ public class MovieReviewRequest {
 
   private String title;
 
-  private String year;
+  private String yearOfRelease;
 
   private LocalDate dateOfViewing;
 
@@ -17,6 +18,7 @@ public class MovieReviewRequest {
 
   private String location;
 
+  @JsonProperty("companyList")
   private String[] company;
 
   private String review;

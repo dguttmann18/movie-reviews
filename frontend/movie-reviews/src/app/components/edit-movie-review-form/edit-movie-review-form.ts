@@ -6,6 +6,7 @@ import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MovieService } from '../../services/movie.service';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-edit-movie-review-form',
@@ -22,6 +23,9 @@ import { MovieService } from '../../services/movie.service';
 })
 export class EditMovieReviewForm {
   private movieService = inject(MovieService);
+
+  private companies = toSignal(this.movieService.getCompany(), { initialValue: [] });
+  private locations = toSignal(this.movieService.getLocations(), { initialValue: [] });
 
   reviewForm = new FormGroup({
     title: new FormControl<string>(''),
@@ -51,12 +55,12 @@ export class EditMovieReviewForm {
     this.companyAddForm.controls.name.setValue('');
   }
 
-  getCompanyData() {
-    return this.movieService.getCompany();
+  getCompanyData(): string[] {
+    return this.companies();
   }
 
-  getLocationData() {
-    return this.movieService.getLocations();
+  getLocationData(): string[] {
+    return this.locations();
   }
 
   getCompany(): string[] {
