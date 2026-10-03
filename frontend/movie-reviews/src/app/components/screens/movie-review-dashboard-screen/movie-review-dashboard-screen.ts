@@ -6,6 +6,7 @@ import { SeachBar } from '../../shared/seach-bar/seach-bar';
 import { Router } from '@angular/router';
 import { MovieReviewCard } from '../../cards/movie-review-card/movie-review-card';
 import { Toggle } from '../../shared/toggle/toggle';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-movie-review-dashboard-screen',
@@ -17,7 +18,7 @@ export class MovieReviewDashboardScreen {
   private movieService = inject(MovieService);
   private router = inject(Router);
 
-  movieReviews: MovieReview[] = this.movieService.getMovieReviews();
+  movieReviews = toSignal(this.movieService.getMovieReviews(), { initialValue: [] as MovieReview[] });
   expanded: boolean = true;
   toggleLabel: string = 'Collapse';
 

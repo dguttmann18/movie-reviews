@@ -16,7 +16,7 @@ public interface CompanyRepository extends JpaRepository<Company, Long> {
   @Query("SELECT DISTINCT c.name FROM Company c WHERE c.active ORDER BY c.name ASC")
   List<String> getAllActiveCompany();
 
-  @Query("SELECT c FROM Company c WHERE c.name = name")
+  @Query("SELECT c FROM Company c WHERE c.name = :name")
   Optional<Company> findByName(@Param("name") String name);
 
   @Modifying

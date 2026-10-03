@@ -17,7 +17,8 @@ public class MovieReview extends BaseEntity {
 
   private String title;
 
-  private String year;
+  @Column(name = "year_of_release")
+  private String yearOfRelease;
 
   @Column(name = "date_of_viewing")
   private LocalDate dateOfViewing;

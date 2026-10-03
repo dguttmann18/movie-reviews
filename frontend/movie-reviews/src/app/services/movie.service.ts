@@ -4,6 +4,7 @@ import { companies, locations, movieReviews } from '../data/movie-review.data';
 import { MovieReview } from '../models/review.model';
 import { Observable } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -11,31 +12,33 @@ import { HttpClient } from '@angular/common/http';
 export class MovieService {
   private http = inject(HttpClient);
 
-  getCompany() {
-    return companies;
+  private apiUrl = environment.apiUrl;
+
+  getCompany(): Observable<string[]> {
+    return this.http.get<string[]>(`${this.apiUrl}/company`);
   }
 
   getLocations() {
-    return locations;
+    return this.http.get<string[]>(`${this.apiUrl}/locations`);
   }
 
   getMovieStates() {
     return movieStats;
   }
 
-  getReview(id: number) {
-    return movieReviews[id - 1];
+  getReview(id: number): Observable<MovieReview> {
+    return this.http.get<MovieReview>(`${this.apiUrl}/${id}`);
   }
 
-  getMovieReviews(): MovieReview[] {
-    return movieReviews;
+  getMovieReviews(): Observable<MovieReview[]> {
+    return this.http.get<MovieReview[]>(`${this.apiUrl}/all`);
   }
 
   createReview(review: MovieReview): Observable<MovieReview> {
-    return this.http.post<MovieReview>('api/movies', review);
+    return this.http.post<MovieReview>(`${this.apiUrl}/new`, review);
   }
 
   updateReview(review: MovieReview): Observable<MovieReview> {
-    return this.http.patch<MovieReview>(`api/movies/${review.movieId}`, review);
+    return this.http.patch<MovieReview>(`${this.apiUrl}/update/${review.id}`, review);
   }
 }

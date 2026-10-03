@@ -13,6 +13,7 @@ import { MovieReview } from '../../../models/review.model';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { OptionTag } from '../../option-tag/option-tag.component';
 import { MovieService } from '../../../services/movie.service';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-edit-movie-review-page',
@@ -26,10 +27,13 @@ export class EditMovieReviewPage {
 
   data = input<MovieReview>();
 
+  private companies = toSignal(this.movieService.getCompany(), { initialValue: [] });
+  private locations = toSignal(this.movieService.getLocations(), { initialValue: [] });
+
   backSelected = output();
 
   reviewForm = new FormGroup({
-    movieId: new FormControl<number>(0, { nonNullable: true }),
+    id: new FormControl<number>(0, { nonNullable: true }),
     title: new FormControl<string>('', { nonNullable: true }),
     yearOfRelease: new FormControl<number>(0, { nonNullable: true }),
     dateOfViewing: new FormControl<string>(this.formatDate(new Date()), { nonNullable: true }),
@@ -48,7 +52,7 @@ export class EditMovieReviewPage {
       }
 
       this.reviewForm.patchValue({
-        movieId: review.movieId,
+        id: review.id,
         title: review.title,
         yearOfRelease: review.yearOfRelease,
         dateOfViewing: review.dateOfViewing,
@@ -116,12 +120,12 @@ export class EditMovieReviewPage {
     this.companyAddForm.controls.name.setValue('');
   }
 
-  getCompanyData() {
-    return this.movieService.getCompany();
+  getCompanyData(): string[] {
+    return this.companies();
   }
 
-  getLocationData() {
-    return this.movieService.getLocations();
+  getLocationData(): string[] {
+    return this.locations();
   }
 
   getCompany(): string[] {

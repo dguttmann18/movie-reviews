@@ -33,9 +33,9 @@ public class MovieReviewMapper {
 
   public MovieReviewResponse toResponse(MovieReview review) {
     MovieReviewResponse response = new MovieReviewResponse();
-    response.setMovieReviewId(review.getId());
+    response.setId(review.getId());
     response.setTitle(review.getTitle());
-    response.setYear(review.getYear());
+    response.setYearOfRelease(review.getYearOfRelease());
     response.setDateOfViewing(review.getDateOfViewing());
     response.setRating(review.getRating());
     response.setLocation(review.getLocation() != null ? review.getLocation().getName() : null);
@@ -58,7 +58,7 @@ public class MovieReviewMapper {
 
   private void applyRequest(MovieReview review, MovieReviewRequest request) {
     review.setTitle(request.getTitle());
-    review.setYear(request.getYear());
+    review.setYearOfRelease(request.getYearOfRelease());
     review.setDateOfViewing(request.getDateOfViewing());
     review.setRating(request.getRating());
     review.setLocation(resolveLocation(request.getLocation()));
