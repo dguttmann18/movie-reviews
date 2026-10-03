@@ -8,20 +8,27 @@ import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.Optional;
 
 @Repository
 public interface MovieReviewRepository extends JpaRepository<MovieReview, Long> {
 
+  @Query("SELECT m FROM MovieReview m LEFT JOIN FETCH m.company WHERE m.id = :id")
+  Optional<MovieReview> findByIdWithCompany(@Param("id") Long id);
+
+  @Query("SELECT DISTINCT m FROM MovieReview m LEFT JOIN FETCH m.company")
+  List<MovieReview> findAllWithCompany();
+
   @Modifying
-  @Query("UPDATE MovieReview m SET m.active = false WHERE m.movieReviewId = :id")
+  @Query("UPDATE MovieReview m SET m.active = false WHERE m.id = :id")
   void deactivateReview(@Param("id") Long id);
 
-  @Query("SELECT DISTINCT c.name FROM Company c ORDER BY c.name ASC")
-  List<String> getAllCompany();
 
-  @Query("SELECT DISTINCT l.name FROM Location l ORDER BY l.name ASC")
-  List<String> getAllLocations();
 
-  @Query("SELECT DISTINCT m FROM MovieReview m LEFT JOIN m.company c WHERE m.title LIKE :value OR m.review LIKE :value OR m.location.name LIKE :value OR c.name LIKE :value")
+  @Query("SELECT DISTINCT m FROM MovieReview m LEFT JOIN FETCH m.company c " +
+        "WHERE m.title LIKE CONCAT('%', :value, '%') " +
+        "OR m.review LIKE CONCAT('%', :value, '%') " +
+        "OR m.location.name LIKE CONCAT('%', :value, '%') " +
+        "OR c.name LIKE CONCAT('%', :value, '%')")
   List<MovieReview> getAllContaining(@Param("value") String value);
 }

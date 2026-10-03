@@ -73,4 +73,8 @@
   border: solid lightgray 1px;
   margin-top: 1rem;
   border-radius: 1rem;
+
+  pre {
+    text-wrap: wrap;
+  }
 }

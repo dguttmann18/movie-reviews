@@ -2,7 +2,7 @@ package movie_reviews.service.impl;
 
 import lombok.AllArgsConstructor;
 import movie_reviews.domain.MovieReview;
-import movie_reviews.dto.MovieReviewRequest;
+import movie_reviews.dto.request.MovieReviewRequest;
 import movie_reviews.exception.MovieReviewNotFoundException;
 import movie_reviews.mapper.MovieReviewMapper;
 import movie_reviews.repository.MovieReviewRepository;
@@ -17,18 +17,19 @@ import java.util.List;
 public class MovieReviewServiceImpl implements MovieReviewService {
 
   private final MovieReviewRepository movieReviewRepository;
+
   private final MovieReviewMapper movieReviewMapper;
 
   @Override
   public MovieReview getReview(Long id) {
-    return movieReviewRepository.findById(id)
+    return movieReviewRepository.findByIdWithCompany(id)
       .orElseThrow(() ->
         new MovieReviewNotFoundException("Movie review with id '" + id + "' does not exist."));
   }
 
   @Override
   public List<MovieReview> getAllReviews() {
-    return movieReviewRepository.findAll();
+    return movieReviewRepository.findAllWithCompany();
   }
 
   @Override
@@ -46,6 +47,7 @@ public class MovieReviewServiceImpl implements MovieReviewService {
   }
 
   @Override
+  @Transactional
   public void deleteReview(Long id) {
     movieReviewRepository.deactivateReview(id);
   }
@@ -53,15 +55,5 @@ public class MovieReviewServiceImpl implements MovieReviewService {
   @Override
   public List<MovieReview> getReviewsContaining(String value) {
     return movieReviewRepository.getAllContaining(value);
-  }
-
-  @Override
-  public List<String> getAllCompany() {
-    return movieReviewRepository.getAllCompany();
-  }
-
-  @Override
-  public List<String> getAllLocations() {
-    return movieReviewRepository.getAllLocations();
   }
 }
