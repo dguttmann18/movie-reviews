@@ -1,3 +1,13 @@
+export enum MovieReviewField {
+  TITLE = 'title',
+  YEAR_OF_RELEASE = 'yearOfRelease',
+  DATE_OF_VIEWING = 'dateOfViewing',
+  RATING = 'rating',
+  LOCATION = 'location',
+  COMPANY = 'company'
+}
+
+
 export interface MovieRow {
   id: number;
   title: string;

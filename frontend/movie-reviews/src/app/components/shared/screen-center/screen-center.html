@@ -1,6 +1,7 @@
 <section class="screen-center">
   <app-nav-bar-left (currentPage)="changePage($event)"/>
   <div class="main-section">
+    <app-toast></app-toast>
     <router-outlet/>
     <app-footer/>
   </div>

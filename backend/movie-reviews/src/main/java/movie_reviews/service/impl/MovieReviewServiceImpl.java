@@ -7,6 +7,7 @@ import movie_reviews.exception.MovieReviewNotFoundException;
 import movie_reviews.mapper.MovieReviewMapper;
 import movie_reviews.repository.MovieReviewRepository;
 import movie_reviews.service.MovieReviewService;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -55,5 +56,16 @@ public class MovieReviewServiceImpl implements MovieReviewService {
   @Override
   public List<MovieReview> getReviewsContaining(String value) {
     return movieReviewRepository.getAllContaining(value);
+  }
+
+  @Override
+  public List<MovieReview> getAllActive(String orderBy, boolean isAscending) {
+    if (orderBy.equals("location") || orderBy.equals("company")) orderBy += ".name";
+
+
+    return isAscending
+      ? movieReviewRepository.findAllByActiveTrue(Sort.by(orderBy).ascending())
+      : movieReviewRepository.findAllByActiveTrue(Sort.by(orderBy).descending());
+
   }
 }

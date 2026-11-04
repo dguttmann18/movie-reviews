@@ -4,12 +4,20 @@ import { RouterOutlet } from '@angular/router';
 import { MovieReviewDashboardScreen } from '../../screens/movie-review-dashboard-screen/movie-review-dashboard-screen';
 import { EditMovieReviewPage } from '../../screens/edit-movie-review-page/edit-movie-review-page';
 import { Footer } from '../footer/footer';
+import { Toast } from '../../toasts/toast/toast';
 
 export type PageType = 'Movies' | 'Plays' | 'Books' | 'Lists' | 'Dashboard';
 
 @Component({
   selector: 'app-screen-center',
-  imports: [NavBarLeft, RouterOutlet, MovieReviewDashboardScreen, EditMovieReviewPage, Footer],
+  imports: [
+    NavBarLeft,
+    RouterOutlet,
+    MovieReviewDashboardScreen,
+    EditMovieReviewPage,
+    Footer,
+    Toast,
+  ],
   templateUrl: './screen-center.html',
   styleUrl: './screen-center.scss',
 })

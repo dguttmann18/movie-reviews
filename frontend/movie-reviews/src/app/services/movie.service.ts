@@ -30,8 +30,8 @@ export class MovieService {
     return this.http.get<MovieReview>(`${this.apiUrl}/${id}`);
   }
 
-  getMovieReviews(): Observable<MovieReview[]> {
-    return this.http.get<MovieReview[]>(`${this.apiUrl}/all`);
+  getMovieReviews(orderBy: string, isAscending: boolean): Observable<MovieReview[]> {
+    return this.http.get<MovieReview[]>(`${this.apiUrl}/all/${orderBy}/${isAscending}`);
   }
 
   createReview(review: MovieReview): Observable<MovieReview> {

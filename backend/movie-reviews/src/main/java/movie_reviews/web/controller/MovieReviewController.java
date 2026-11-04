@@ -29,7 +29,7 @@ public class MovieReviewController {
     return movieReviewMapper.toResponse(movieReviewService.getReview(id));
   }
 
-  @PatchMapping("/delete/{id}")
+  @DeleteMapping("/{id}")
   public void deleteReview(@PathVariable Long id) {
     movieReviewService.deleteReview(id);
   }
@@ -62,6 +62,11 @@ public class MovieReviewController {
   @GetMapping("all/{value}")
   public List<MovieReviewResponse> getAllReviewsContaining(@PathVariable String value) {
     return movieReviewMapper.toResponseList(movieReviewService.getReviewsContaining(value));
+  }
+
+  @GetMapping("all/{orderBy}/{isAscending}")
+  public List<MovieReviewResponse> getAllReviewsContainingOrderedBy(@PathVariable String orderBy, @PathVariable boolean isAscending) {
+    return movieReviewMapper.toResponseList(movieReviewService.getAllActive(orderBy, isAscending));
   }
 
 }

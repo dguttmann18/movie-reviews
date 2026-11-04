@@ -19,4 +19,6 @@ public interface MovieReviewService {
 
   public List<MovieReview> getReviewsContaining(String value);
 
+  public List<MovieReview> getAllActive(String orderBy, boolean isAscending);
+
 }

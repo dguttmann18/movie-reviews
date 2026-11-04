@@ -1,4 +1,4 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, linkedSignal, output } from '@angular/core';
 
 @Component({
   selector: 'app-toggle',
@@ -8,15 +8,20 @@ import { Component, input, output } from '@angular/core';
 })
 export class Toggle {
   label = input<string>();
-  initialValue = input<boolean>(true);
+  initialValue = input<boolean>();
   value = output<boolean>();
 
-  active: boolean = this.initialValue();
+  // active = this.initialValue();
+  active = linkedSignal(() => this.initialValue() ?? false);
 
   toggleActive(){
-    this.active = !this.active;
-    this.value.emit(this.active);
+    // this.active = !this.active;
+    // this.value.emit(this.active);
+
+    this.active.update(v => !v);
+    this.value.emit(this.active());
   }
+
 
 
 

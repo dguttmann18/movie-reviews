@@ -8,7 +8,7 @@
     <div class="command-icon-section">
       <img src="edit.png" class="drop-down-icon" (click)="editMovie()">
 
-      @if (this.expanded) {
+      @if (this.expanded()) {
         <img
           class="drop-down-icon"
           src="right-arrow.png"
@@ -56,7 +56,7 @@
 
   }
 
-  @if (this.expanded) {
+  @if (this.expanded()) {
   <div class="review-section">
     <pre>{{ this.data().review }}</pre>
   </div>
