@@ -69,4 +69,16 @@ export class MovieReviewDashboardScreen {
     // this.newReviewClicked.emit();
     this.router.navigate(['movies/new']);
   }
+
+  runSearch(value: string) {
+    toSignal(
+      this.sorting$.pipe(
+        switchMap(([value, this.orderBy(), this.isAscending()]) =>
+          this.movieService.getMovieReviewsContaining(value, this.orderBy(), this.isAscending()),
+        ),
+      ),
+      {
+        initialValue: [] as MovieReview[],
+      })
+  }
 }

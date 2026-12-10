@@ -7,9 +7,14 @@ import movie_reviews.mapper.MovieReviewMapper;
 import movie_reviews.service.CompanyService;
 import movie_reviews.service.LocationService;
 import movie_reviews.service.MovieReviewService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import java.util.Set;
 
 @AllArgsConstructor
 @RestController
@@ -23,6 +28,26 @@ public class MovieReviewController {
   private final LocationService locationService;
 
   private final MovieReviewMapper movieReviewMapper;
+
+  private static final Set<String> ALLOWED_SORT_FIELDS = Set.of(
+    "title",
+    "yearOfRelease",
+    "rating",
+    "company.name",
+    "location.name"
+  );
+
+  private Pageable validateSort(Pageable pageable) {
+    for (Sort.Order order : pageable.getSort()) {
+      if (!ALLOWED_SORT_FIELDS.contains(order.getProperty())) {
+        throw new IllegalArgumentException(
+          "Sorting by '" + order.getProperty() + "' is not allowed."
+        );
+      }
+    }
+
+    return pageable;
+  }
 
   @GetMapping("/{id}")
   public MovieReviewResponse getReviewById(@PathVariable Long id) {
@@ -55,18 +80,43 @@ public class MovieReviewController {
   }
 
   @GetMapping("/all")
-  public List<MovieReviewResponse> getAllReviews() {
-    return movieReviewMapper.toResponseList(movieReviewService.getAllReviews());
+  public Page<MovieReviewResponse> getAllReviews(
+    @PageableDefault(
+      size = 10,
+      sort = "dateOfViewing",
+      direction = Sort.Direction.DESC
+    ) Pageable pageable) {
+      validateSort(pageable);
+
+      return movieReviewService.getAllReviews(pageable)
+        .map(movieReviewMapper::toResponse);
   }
 
-  @GetMapping("all/{value}")
-  public List<MovieReviewResponse> getAllReviewsContaining(@PathVariable String value) {
-    return movieReviewMapper.toResponseList(movieReviewService.getReviewsContaining(value));
+  @GetMapping("/all/active")
+  public Page<MovieReviewResponse> getAllActiveReviews(
+    @PageableDefault(
+      size = 10,
+      sort = "dateOfViewing",
+      direction = Sort.Direction.DESC
+    ) Pageable pageable) {
+    validateSort(pageable);
+
+    return movieReviewService.getAllActive(pageable)
+      .map(movieReviewMapper::toResponse);
   }
 
-  @GetMapping("all/{orderBy}/{isAscending}")
-  public List<MovieReviewResponse> getAllReviewsContainingOrderedBy(@PathVariable String orderBy, @PathVariable boolean isAscending) {
-    return movieReviewMapper.toResponseList(movieReviewService.getAllActive(orderBy, isAscending));
+  @GetMapping("/search")
+  public Page<MovieReviewResponse> getReviewsContaining(
+    @RequestParam(defaultValue = "") String value,
+    @PageableDefault(
+      size = 10,
+      sort = "dateOfViewing",
+      direction = Sort.Direction.DESC
+    ) Pageable pageable) {
+    validateSort(pageable);
+
+    return movieReviewService.getReviewsContaining(value, pageable)
+     .map(movieReviewMapper::toResponse);
   }
 
 }

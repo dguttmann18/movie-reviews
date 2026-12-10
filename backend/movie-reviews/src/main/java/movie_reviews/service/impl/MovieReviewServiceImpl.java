@@ -6,12 +6,13 @@ import movie_reviews.dto.request.MovieReviewRequest;
 import movie_reviews.exception.MovieReviewNotFoundException;
 import movie_reviews.mapper.MovieReviewMapper;
 import movie_reviews.repository.MovieReviewRepository;
+import movie_reviews.repository.specification.MovieReviewSpecification;
 import movie_reviews.service.MovieReviewService;
-import org.springframework.data.domain.Sort;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import java.util.List;
 
 @Service
 @AllArgsConstructor
@@ -23,14 +24,14 @@ public class MovieReviewServiceImpl implements MovieReviewService {
 
   @Override
   public MovieReview getReview(Long id) {
-    return movieReviewRepository.findByIdWithCompany(id)
+    return movieReviewRepository.findWithCompanyById(id)
       .orElseThrow(() ->
         new MovieReviewNotFoundException("Movie review with id '" + id + "' does not exist."));
   }
 
   @Override
-  public List<MovieReview> getAllReviews() {
-    return movieReviewRepository.findAllWithCompany();
+  public Page<MovieReview> getAllReviews(Pageable pageable) {
+    return movieReviewRepository.findAll(pageable);
   }
 
   @Override
@@ -54,18 +55,26 @@ public class MovieReviewServiceImpl implements MovieReviewService {
   }
 
   @Override
-  public List<MovieReview> getReviewsContaining(String value) {
-    return movieReviewRepository.getAllContaining(value);
+  public Page<MovieReview> getReviewsContaining(String value, Pageable pageable) {
+    Specification<MovieReview> specification =
+      MovieReviewSpecification.isActive()
+        .and(MovieReviewSpecification.containsText(value));
+
+    return movieReviewRepository.findAll(
+      specification,
+      pageable
+    );
   }
 
   @Override
-  public List<MovieReview> getAllActive(String orderBy, boolean isAscending) {
-    if (orderBy.equals("location") || orderBy.equals("company")) orderBy += ".name";
+  public Page<MovieReview> getAllActive(Pageable pageable) {
+    Specification<MovieReview> specification =
+      MovieReviewSpecification.isActive();
 
-
-    return isAscending
-      ? movieReviewRepository.findAllByActiveTrue(Sort.by(orderBy).ascending())
-      : movieReviewRepository.findAllByActiveTrue(Sort.by(orderBy).descending());
-
+    return movieReviewRepository.findAll(
+      specification,
+      pageable
+    );
   }
+
 }

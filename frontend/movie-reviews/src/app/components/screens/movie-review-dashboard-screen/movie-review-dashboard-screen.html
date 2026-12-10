@@ -5,7 +5,7 @@
 
   <div class="search-bar-container">
     <button (click)="this.newReviewSubmit()">+ New Review</button>
-    <app-seach-bar/>
+    <app-seach-bar (value)="runSearch($event)"/>
   </div>
 
   <div class="search-bar-container">
