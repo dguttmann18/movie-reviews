@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, output } from '@angular/core';
 import { FormControl, FormGroup, FormsModule, ReactiveFormsModule} from "@angular/forms";
 
 @Component({
@@ -8,9 +8,15 @@ import { FormControl, FormGroup, FormsModule, ReactiveFormsModule} from "@angula
   styleUrl: './seach-bar.scss',
 })
 export class SeachBar {
+  value = output<string>();
+
   searchForm: FormGroup = new FormGroup({
     searchValue: new FormControl(''),
   });
+
+  runSearch() {
+    this.value.emit(this.searchForm.controls['searchValue'].value);
+  }
 
   isSearchClear() {
     return this.searchForm.controls['searchValue'].value === '';

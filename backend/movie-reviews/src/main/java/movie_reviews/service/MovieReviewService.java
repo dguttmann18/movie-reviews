@@ -1,22 +1,22 @@
 package movie_reviews.service;
 
-import movie_reviews.domain.MovieReview;
 import movie_reviews.dto.request.MovieReviewRequest;
-
-import java.util.List;
+import movie_reviews.dto.response.MovieReviewResponse;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 public interface MovieReviewService {
 
-  public MovieReview createReview(MovieReviewRequest request);
+  MovieReviewResponse createReview(MovieReviewRequest request);
 
-  public MovieReview updateReview(Long id, MovieReviewRequest request);
+  MovieReviewResponse updateReview(Long id, MovieReviewRequest request);
 
-  public void deleteReview(Long id);
+  void deleteReview(Long id);
 
-  public MovieReview getReview(Long id);
+  MovieReviewResponse getReview(Long id);
 
-  public List<MovieReview> getAllReviews();
+  Page<MovieReviewResponse> getAllActive(Pageable pageable);
 
-  public List<MovieReview> getReviewsContaining(String value);
+  Page<MovieReviewResponse> getReviewsContaining(String value, Pageable pageable);
 
 }

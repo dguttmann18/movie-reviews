@@ -1,6 +1,6 @@
 <section class="toggle">
   <label>{{ this.label() }}</label>
-  @if (this.active) {
+  @if (this.active()) {
     <div class="toggle-outside-right" (click)="toggleActive()">
       <div class="wheel-right">
 

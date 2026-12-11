@@ -5,15 +5,38 @@
 
   <div class="search-bar-container">
     <button (click)="this.newReviewSubmit()">+ New Review</button>
-    <app-seach-bar/>
+    <app-seach-bar (value)="runSearch($event)"/>
   </div>
 
   <div class="search-bar-container">
     <app-toggle
       label="Show Information: "
-      [initialValue]="true"
+      [initialValue]="this.showInformation"
       (value)="this.toggleShowInformation($event)"
     />
+
+    <app-toggle
+      label="Show Reviews: "
+      [initialValue]="this.showReviews"
+      (value)="this.toggleShowReviews($event)"
+    />
+
+    <div class="sort-by-container">
+      <label>Sort by:</label>
+      <select #sortBy (change)="this.changeOrderBy(sortBy.value)">
+        <option value="title">Title</option>
+        <option value="yearOfRelease">Year of Release</option>
+        <option value="dateOfViewing">Date of Viewing</option>
+        <option value="location">Location</option>
+        <option value="rating">Rating</option>
+        <option value="company">Company</option>
+      </select>
+      <img
+        src="up.png"
+        [ngClass]="isAscending() ? '' : 'descending'"
+        (click)="changeSortDirection()"
+      />
+    </div>
   </div>
 
   <div class="movie-review-card-container">
@@ -21,6 +44,7 @@
       <app-movie-review-card
         [data]="movie"
         [informationVisible]="this.showInformation"
+        [isExpanded]="this.showReviews"
       />
     }
   </div>

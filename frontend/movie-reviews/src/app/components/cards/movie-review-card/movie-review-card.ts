@@ -1,4 +1,4 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, inject, input, linkedSignal, OnInit } from '@angular/core';
 import { MovieReview } from '../../../models/review.model';
 import { DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
@@ -14,11 +14,12 @@ export class MovieReviewCard {
 
   data = input.required<MovieReview>();
   informationVisible = input<boolean>(true);
-  expanded: boolean = false;
+  isExpanded = input<boolean>(false);
 
+  expanded = linkedSignal(() => this.isExpanded());
 
   toggleExpanded() {
-    this.expanded = !this.expanded;
+    this.expanded.update(value => !value);
   }
 
   editMovie() {

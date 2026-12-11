@@ -3,8 +3,9 @@ import { movieStats } from '../data/dashboard-card.data';
 import { companies, locations, movieReviews } from '../data/movie-review.data';
 import { MovieReview } from '../models/review.model';
 import { Observable } from 'rxjs';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { environment } from '../../environments/environment';
+import { Page } from '../models/page.model';
 
 @Injectable({
   providedIn: 'root',
@@ -30,8 +31,38 @@ export class MovieService {
     return this.http.get<MovieReview>(`${this.apiUrl}/${id}`);
   }
 
-  getMovieReviews(): Observable<MovieReview[]> {
-    return this.http.get<MovieReview[]>(`${this.apiUrl}/all`);
+  getMovieReviews(
+    page: number,
+    size: number,
+    sort: string
+  ): Observable<Page<MovieReview>> {
+    const params = new HttpParams()
+      .set('page', page)
+      .set('size', size)
+      .set('sort', sort);
+
+    return this.http.get<Page<MovieReview>>(
+      `${this.apiUrl}/all/active`,
+      { params }
+    );
+  }
+
+  getMovieReviewsContaining(
+    value: string,
+    page: number,
+    size: number,
+    sort: string
+  ): Observable<Page<MovieReview>> {
+    const params = new HttpParams()
+      .set('value', value)
+      .set('page', page)
+      .set('size', size)
+      .set('sort', sort);
+
+    return this.http.get<Page<MovieReview>>(
+      `${this.apiUrl}/search`,
+      { params }
+    );
   }
 
   createReview(review: MovieReview): Observable<MovieReview> {
