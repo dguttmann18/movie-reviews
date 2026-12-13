@@ -1,4 +1,4 @@
-<form class="search-bar" [formGroup]="searchForm">
+<form class="search-bar" [formGroup]="searchForm" (ngSubmit)="runSearch()">
   <img
     src="search.png"
   />

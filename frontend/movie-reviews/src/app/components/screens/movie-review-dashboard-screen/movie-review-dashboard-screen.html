@@ -5,7 +5,7 @@
 
   <div class="search-bar-container">
     <button (click)="this.newReviewSubmit()">+ New Review</button>
-    <app-seach-bar (value)="runSearch($event)"/>
+    <app-search-bar (value)="runSearch($event)"/>
   </div>
 
   <div class="search-bar-container">
@@ -23,13 +23,12 @@
 
     <div class="sort-by-container">
       <label>Sort by:</label>
-      <select #sortBy (change)="this.changeOrderBy(sortBy.value)">
+      <select #sortBy [value]="orderBy()" (change)="this.changeOrderBy(sortBy.value)">
         <option value="title">Title</option>
         <option value="yearOfRelease">Year of Release</option>
         <option value="dateOfViewing">Date of Viewing</option>
-        <option value="location">Location</option>
+        <option value="location.name">Location</option>
         <option value="rating">Rating</option>
-        <option value="company">Company</option>
       </select>
       <img
         src="up.png"
@@ -46,7 +45,19 @@
         [informationVisible]="this.showInformation"
         [isExpanded]="this.showReviews"
       />
+    } @empty {
+      <p>No movie reviews found.</p>
     }
   </div>
+
+  @if (reviewPage(); as page) {
+    @if (page.totalPages > 1) {
+      <div class="pagination">
+        <button (click)="previousPage()" [disabled]="page.first">‹ Previous</button>
+        <span>Page {{ page.number + 1 }} of {{ page.totalPages}}</span>
+        <button (click)="nextPage()" [disabled]="page.last">Next ›</button>
+      </div>
+    }
+  }
 
 </section>

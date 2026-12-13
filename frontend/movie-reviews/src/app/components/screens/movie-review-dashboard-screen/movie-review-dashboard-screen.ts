@@ -1,18 +1,18 @@
-import { Component, inject, output, signal } from '@angular/core';
+import { Component, computed, inject, output, signal } from '@angular/core';
 import { MovieService } from '../../../services/movie.service';
-import { MovieReview, MovieReviewField } from '../../../models/review.model';
+import { MovieReviewField } from '../../../models/review.model';
 import { ReactiveFormsModule } from '@angular/forms';
-import { SeachBar } from '../../shared/seach-bar/seach-bar';
+import { SearchBar } from '../../shared/search-bar/search-bar.component';
 import { Router } from '@angular/router';
 import { MovieReviewCard } from '../../cards/movie-review-card/movie-review-card';
 import { Toggle } from '../../shared/toggle/toggle';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { combineLatest, switchMap } from 'rxjs';
-import {NgClass} from '@angular/common';
+import { switchMap } from 'rxjs';
+import { NgClass } from '@angular/common';
 
 @Component({
   selector: 'app-movie-review-dashboard-screen',
-  imports: [ReactiveFormsModule, SeachBar, MovieReviewCard, Toggle, NgClass],
+  imports: [ReactiveFormsModule, SearchBar, MovieReviewCard, Toggle, NgClass],
   templateUrl: './movie-review-dashboard-screen.html',
   styleUrl: './movie-review-dashboard-screen.scss',
 })
@@ -20,25 +20,31 @@ export class MovieReviewDashboardScreen {
   private movieService = inject(MovieService);
   private router = inject(Router);
 
-  orderBy = signal<MovieReviewField>(MovieReviewField.TITLE);
-  isAscending = signal<boolean>(true);
+  newReviewClicked = output();
 
-  private sorting$ = combineLatest([toObservable(this.orderBy), toObservable(this.isAscending)]);
+  readonly pageSize = 10;
 
-  movieReviews = toSignal(
-    this.sorting$.pipe(
-      switchMap(([orderBy, isAscending]) =>
-        this.movieService.getMovieReviews(orderBy.valueOf(), isAscending),
-      ),
+  searchValue = signal('');
+  orderBy = signal<MovieReviewField>(MovieReviewField.DATE_OF_VIEWING);
+  isAscending = signal(true);
+  pageIndex = signal(0);
+
+  private query = computed(() => ({
+    search: this.searchValue().trim(),
+    sort: `${this.orderBy()},${this.isAscending() ? 'asc' : 'desc'}`,
+    page: this.pageIndex(),
+  }));
+
+  reviewPage = toSignal(
+    toObservable(this.query).pipe(
+      switchMap((q) => this.movieService.getMovieReviews({ ...q, size: this.pageSize })),
     ),
-    {
-      initialValue: [] as MovieReview[],
-    },
   );
+
+  movieReviews = computed(() => this.reviewPage()?.content ?? []);
 
   expanded: boolean = true;
   toggleLabel: string = 'Collapse';
-
   showInformation: boolean = true;
   showReviews: boolean = false;
 
@@ -57,28 +63,28 @@ export class MovieReviewDashboardScreen {
 
   changeOrderBy(field: string) {
     this.orderBy.set(field as MovieReviewField);
+    this.pageIndex.set(0);
   }
 
   changeSortDirection(): void {
     this.isAscending.update((value) => !value);
-  }
-
-  newReviewClicked = output();
-
-  newReviewSubmit() {
-    // this.newReviewClicked.emit();
-    this.router.navigate(['movies/new']);
+    this.pageIndex.set(0);
   }
 
   runSearch(value: string) {
-    toSignal(
-      this.sorting$.pipe(
-        switchMap(([value, this.orderBy(), this.isAscending()]) =>
-          this.movieService.getMovieReviewsContaining(value, this.orderBy(), this.isAscending()),
-        ),
-      ),
-      {
-        initialValue: [] as MovieReview[],
-      })
+    this.searchValue.set(value);
+    this.pageIndex.set(0);
+  }
+
+  previousPage() {
+    if (!this.reviewPage()?.first) this.pageIndex.update((p) => p - 1);
+  }
+
+  nextPage() {
+    if (!this.reviewPage()?.last) this.pageIndex.update((p) => p + 1);
+  }
+
+  newReviewSubmit() {
+    this.router.navigate(['movies/new']);
   }
 }

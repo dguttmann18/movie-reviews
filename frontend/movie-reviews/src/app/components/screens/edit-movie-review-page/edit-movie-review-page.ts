@@ -38,7 +38,7 @@ export class EditMovieReviewPage {
     yearOfRelease: new FormControl<number>(0, { nonNullable: true }),
     dateOfViewing: new FormControl<string>(this.formatDate(new Date()), { nonNullable: true }),
     rating: new FormControl<number>(0, { nonNullable: true }),
-    companyList: new FormControl<string[]>([], { nonNullable: true }),
+    company: new FormControl<string[]>([], { nonNullable: true }),
     location: new FormControl<string>('', { nonNullable: true }),
     review: new FormControl<string>('', { nonNullable: true }),
   });
@@ -57,7 +57,7 @@ export class EditMovieReviewPage {
         yearOfRelease: review.yearOfRelease,
         dateOfViewing: review.dateOfViewing,
         rating: review.rating,
-        companyList: review.companyList,
+        company: review.company,
         location: review.location,
         review: review.review,
       });
@@ -129,23 +129,23 @@ export class EditMovieReviewPage {
   }
 
   getCompany(): string[] {
-    return this.reviewForm.controls.companyList.value!;
+    return this.reviewForm.controls.company.value!;
   }
 
   addCompany(companyName: string): void {
-    if (!this.reviewForm.controls.companyList.value?.includes(companyName)) {
-      this.reviewForm.controls.companyList.setValue([...this.getCompany(), companyName]);
+    if (!this.reviewForm.controls.company.value?.includes(companyName)) {
+      this.reviewForm.controls.company.setValue([...this.getCompany(), companyName]);
     }
   }
 
   addSelectedCompany(newCompany: string) {
-    this.reviewForm.controls.companyList.setValue([...(this.getCompany() || []), newCompany]);
+    this.reviewForm.controls.company.setValue([...(this.getCompany() || []), newCompany]);
   }
 
   removeCompany(company: string) {
     const currentList = this.getCompany();
     const updatedList = currentList.filter((value) => value !== company);
-    this.reviewForm.controls.companyList.setValue(updatedList);
+    this.reviewForm.controls.company.setValue(updatedList);
   }
 
   setLocation(location: string) {
@@ -153,7 +153,7 @@ export class EditMovieReviewPage {
   }
 
   isChosenCompany(company: string) {
-    return this.reviewForm.controls.companyList.value?.includes(company);
+    return this.reviewForm.controls.company.value?.includes(company);
   }
 
   locationDropdownOpen = false;

@@ -23,7 +23,7 @@ export const movieReviews: MovieReview[] = [
     yearOfRelease: 2024,
     dateOfViewing: '2026-01-14',
     rating: 4.5,
-    companyList: ['Maya Thompson', 'Daniel Brooks'],
+    company: ['Maya Thompson', 'Daniel Brooks'],
     location: 'Cape Town',
     review:
       'Sunny Dancer is a coming-of-age comedy-drama romance centred on a group of teenagers spending their summer at a chemo recovery camp. Set in a classic holiday camp environment, the story follows Ivy, who is dropped off by her parents and forced to adapt to camp life. Initially resistant and rebellious towards authority, she soon finds a group of peers she can relate to, gradually working through her anger and finding romance along the way.\n\n' +
@@ -50,7 +50,7 @@ export const movieReviews: MovieReview[] = [
     yearOfRelease: 2023,
     dateOfViewing: '2026-02-03',
     rating: 3.5,
-    companyList: ['James Carter', 'Sophie Williams', 'Saul Stein', 'Beverly Stein'],
+    company: ['James Carter', 'Sophie Williams', 'Saul Stein', 'Beverly Stein'],
     location: 'Johannesburg',
     review:
       'Beautiful visuals and an ambitious story, although the middle section feels a little slow.',
@@ -61,7 +61,7 @@ export const movieReviews: MovieReview[] = [
     yearOfRelease: 2025,
     dateOfViewing: '2026-02-18',
     rating: 4,
-    companyList: ['Olivia Bennett', 'Ethan Parker'],
+    company: ['Olivia Bennett', 'Ethan Parker'],
     location: 'Durban',
     review: 'A charming character-driven drama with memorable performances and plenty of warmth.',
   },
@@ -71,7 +71,7 @@ export const movieReviews: MovieReview[] = [
     yearOfRelease: 2022,
     dateOfViewing: '2026-03-01',
     rating: 3,
-    companyList: ['Lucas Morgan', 'Ava Mitchell'],
+    company: ['Lucas Morgan', 'Ava Mitchell'],
     location: 'Pretoria',
     review:
       'Stylish and energetic, but the plot relies a bit too heavily on familiar science-fiction ideas.',
@@ -82,7 +82,7 @@ export const movieReviews: MovieReview[] = [
     yearOfRelease: 2024,
     dateOfViewing: '2026-03-12',
     rating: 4.5,
-    companyList: ['Noah Anderson'],
+    company: ['Noah Anderson'],
     location: 'Stellenbosch',
     review:
       'A beautiful coming-of-age story that manages to be nostalgic without becoming sentimental.',
@@ -93,7 +93,7 @@ export const movieReviews: MovieReview[] = [
     yearOfRelease: 2025,
     dateOfViewing: '2026-03-27',
     rating: 5,
-    companyList: ['Emma Richardson', 'William Turner'],
+    company: ['Emma Richardson', 'William Turner'],
     location: 'Cape Town',
     review:
       'Inventive, funny and genuinely moving. One of those films that gets better the more you think about it.',
@@ -104,7 +104,7 @@ export const movieReviews: MovieReview[] = [
     yearOfRelease: 2021,
     dateOfViewing: '2026-04-08',
     rating: 3,
-    companyList: ['Benjamin Scott', 'Grace Walker'],
+    company: ['Benjamin Scott', 'Grace Walker'],
     location: 'Gqeberha',
     review:
       'A solid adventure film with some great scenery, though the characters could have used more development.',
@@ -115,7 +115,7 @@ export const movieReviews: MovieReview[] = [
     yearOfRelease: 2023,
     dateOfViewing: '2026-04-21',
     rating: 2.5,
-    companyList: ['Henry Adams', 'Chloe Evans'],
+    company: ['Henry Adams', 'Chloe Evans'],
     location: 'Bloemfontein',
     review:
       'The concept is interesting, but the uneven dialogue and rushed conclusion hold it back.',
@@ -126,7 +126,7 @@ export const movieReviews: MovieReview[] = [
     yearOfRelease: 2020,
     dateOfViewing: '2026-05-05',
     rating: 4,
-    companyList: ['Jack Wilson', 'Isabella Moore'],
+    company: ['Jack Wilson', 'Isabella Moore'],
     location: 'Franschhoek',
     review:
       'A quiet and thoughtful family drama with gorgeous cinematography and a wonderful soundtrack.',
@@ -137,7 +137,7 @@ export const movieReviews: MovieReview[] = [
     yearOfRelease: 2025,
     dateOfViewing: '2026-05-19',
     rating: 4.5,
-    companyList: ['Alexander Harris', 'Mia Collins'],
+    company: ['Alexander Harris', 'Mia Collins'],
     location: 'Cape Town',
     review: 'Big ideas, spectacular effects and a surprisingly intimate story at its core.',
   },
@@ -147,7 +147,7 @@ export const movieReviews: MovieReview[] = [
     yearOfRelease: 2022,
     dateOfViewing: '2026-06-02',
     rating: 3.5,
-    companyList: ['Samuel Cooper', 'Ella Richardson'],
+    company: ['Samuel Cooper', 'Ella Richardson'],
     location: 'Durban',
     review:
       'An entertaining comedy with a few genuinely hilarious moments, even if some jokes miss the mark.',
@@ -158,7 +158,7 @@ export const movieReviews: MovieReview[] = [
     yearOfRelease: 2024,
     dateOfViewing:'2026-06-17',
     rating: 4,
-    companyList: ['Matthew Clark', 'Lily Stewart'],
+    company: ['Matthew Clark', 'Lily Stewart'],
     location: 'East London',
     review:
       "Moody, mysterious and beautifully shot. The slow pace won't suit everyone, but it worked for me.",
@@ -169,7 +169,7 @@ export const movieReviews: MovieReview[] = [
     yearOfRelease: 2023,
     dateOfViewing: '2026-07-04',
     rating: 3,
-    companyList: ['David Phillips', 'Amelia Ward'],
+    company: ['David Phillips', 'Amelia Ward'],
     location: 'Johannesburg',
     review: 'A fun time-travel adventure with an entertaining premise and a few clever twists.',
   },
@@ -179,7 +179,7 @@ export const movieReviews: MovieReview[] = [
     yearOfRelease: 2025,
     dateOfViewing: '2026-07-16',
     rating: 4.5,
-    companyList: ['Christopher Hughes', 'Sophia Martin'],
+    company: ['Christopher Hughes', 'Sophia Martin'],
     location: 'Knysna',
     review:
       'Gorgeous and melancholic, with excellent performances and a story that stays with you.',
@@ -190,7 +190,7 @@ export const movieReviews: MovieReview[] = [
     yearOfRelease: 2021,
     dateOfViewing: '2026-08-01',
     rating: 2,
-    companyList: ['Andrew Foster'],
+    company: ['Andrew Foster'],
     location: 'Pretoria',
     review: 'An intriguing mystery that unfortunately loses focus in the final act.',
   },
@@ -200,7 +200,7 @@ export const movieReviews: MovieReview[] = [
     yearOfRelease: 2024,
     dateOfViewing: '2026-08-14',
     rating: 5,
-    companyList: ['Thomas Murphy', 'Charlotte Hayes'],
+    company: ['Thomas Murphy', 'Charlotte Hayes'],
     location: 'Cape Town',
     review:
       'Wonderful from beginning to end. Beautifully written, perfectly cast and surprisingly funny.',
@@ -211,7 +211,7 @@ export const movieReviews: MovieReview[] = [
     yearOfRelease: 2022,
     dateOfViewing: '2026-08-20',
     rating: 3.5,
-    companyList: ['Robert King', 'Emily Watson'],
+    company: ['Robert King', 'Emily Watson'],
     location: 'Johannesburg',
     review: 'A gritty urban drama with strong cinematography and an impressive lead performance.',
   },
@@ -221,7 +221,7 @@ export const movieReviews: MovieReview[] = [
     yearOfRelease: 2025,
     dateOfViewing: '2026-08-27',
     rating: 4,
-    companyList: ['Jonathan Reed', 'Sophie Bennett'],
+    company: ['Jonathan Reed', 'Sophie Bennett'],
     location: 'Mossel Bay',
     review:
       'A heartfelt science-fiction film that focuses more on its characters than its spectacle.',
