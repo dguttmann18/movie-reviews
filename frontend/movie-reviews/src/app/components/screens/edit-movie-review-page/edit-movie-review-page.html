@@ -126,12 +126,14 @@
 
             <div class="company-lists">
               <div class="selected-names-scroll-section">
-                @for (companyName of this.reviewForm.controls["companyList"].value; track companyName) {
+                @for (companyName of this.reviewForm.controls["company"].value; track companyName) {
                   <div class="company-item">
                     <input
                       class="company-item-input"
                       disabled="true"
-                      [value]="companyName"/>
+                      [value]="companyName"
+                      (submit)="addCompany(companyName)"
+                    />
                     <img
                       class="close-img"
                       src="close-img.png"

@@ -47,7 +47,7 @@
 
       <div class="data-section">
         <img class="data-icon" src="company.png"/>
-        @for (company of this.data().companyList; track this.data().companyList) {
+        @for (company of this.data().company; track company) {
           <h4 class="company-card">{{ company }}</h4>
         }
       </div>

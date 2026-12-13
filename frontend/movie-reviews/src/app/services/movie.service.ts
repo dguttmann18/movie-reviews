@@ -1,7 +1,6 @@
 import { inject, Injectable } from '@angular/core';
 import { movieStats } from '../data/dashboard-card.data';
-import { companies, locations, movieReviews } from '../data/movie-review.data';
-import { MovieReview } from '../models/review.model';
+import { MovieReview, ReviewQuery } from '../models/review.model';
 import { Observable } from 'rxjs';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { environment } from '../../environments/environment';
@@ -31,38 +30,17 @@ export class MovieService {
     return this.http.get<MovieReview>(`${this.apiUrl}/${id}`);
   }
 
-  getMovieReviews(
-    page: number,
-    size: number,
-    sort: string
-  ): Observable<Page<MovieReview>> {
-    const params = new HttpParams()
-      .set('page', page)
-      .set('size', size)
-      .set('sort', sort);
+  getMovieReviews({ search, page, size, sort }: ReviewQuery): Observable<Page<MovieReview>> {
+    let params = new HttpParams().set('page', page).set('size', size).set('sort', sort);
 
-    return this.http.get<Page<MovieReview>>(
-      `${this.apiUrl}/all/active`,
-      { params }
-    );
-  }
+    const term = search?.trim();
+    if (term) {
+      params = params.set('value', term);
+    }
 
-  getMovieReviewsContaining(
-    value: string,
-    page: number,
-    size: number,
-    sort: string
-  ): Observable<Page<MovieReview>> {
-    const params = new HttpParams()
-      .set('value', value)
-      .set('page', page)
-      .set('size', size)
-      .set('sort', sort);
-
-    return this.http.get<Page<MovieReview>>(
-      `${this.apiUrl}/search`,
-      { params }
-    );
+    return this.http.get<Page<MovieReview>>(`${this.apiUrl}/${term ? 'search' : 'all/active'}`, {
+      params,
+    });
   }
 
   createReview(review: MovieReview): Observable<MovieReview> {
@@ -71,5 +49,9 @@ export class MovieService {
 
   updateReview(review: MovieReview): Observable<MovieReview> {
     return this.http.patch<MovieReview>(`${this.apiUrl}/update/${review.id}`, review);
+  }
+
+  deleteReview(id: number): Observable<void> {
+    return this.http.delete<void>(`${this.apiUrl}/${id}`);
   }
 }

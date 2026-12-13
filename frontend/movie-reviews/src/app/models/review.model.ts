@@ -3,8 +3,7 @@ export enum MovieReviewField {
   YEAR_OF_RELEASE = 'yearOfRelease',
   DATE_OF_VIEWING = 'dateOfViewing',
   RATING = 'rating',
-  LOCATION = 'location',
-  COMPANY = 'company'
+  LOCATION = 'location.name',
 }
 
 
@@ -22,7 +21,14 @@ export interface MovieReview {
   yearOfRelease: number | undefined;
   dateOfViewing: string | undefined;
   rating: number | undefined;
-  companyList: string[] | undefined;
+  company: string[] | undefined;
   location: string | undefined;
   review: string | undefined;
+}
+
+export interface ReviewQuery {
+  search?: string;
+  page: number;
+  size: number;
+  sort: string;
 }

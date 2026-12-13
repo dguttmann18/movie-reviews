@@ -1,13 +1,13 @@
 import { Component, output } from '@angular/core';
-import { FormControl, FormGroup, FormsModule, ReactiveFormsModule} from "@angular/forms";
+import { FormControl, FormGroup, ReactiveFormsModule} from "@angular/forms";
 
 @Component({
-  selector: 'app-seach-bar',
-  imports: [FormsModule, ReactiveFormsModule],
-  templateUrl: './seach-bar.html',
-  styleUrl: './seach-bar.scss',
+  selector: 'app-search-bar',
+  imports: [ReactiveFormsModule],
+  templateUrl: './search-bar.component.html',
+  styleUrl: './search-bar.component.scss',
 })
-export class SeachBar {
+export class SearchBar {
   value = output<string>();
 
   searchForm: FormGroup = new FormGroup({
@@ -24,5 +24,6 @@ export class SeachBar {
 
   clearSearch() {
     this.searchForm.controls['searchValue'].setValue('');
+    this.value.emit('');
   }
 }
