@@ -1,4 +1,4 @@
-import { Component, EventEmitter, output } from '@angular/core';
+import { Component, EventEmitter, input, output } from '@angular/core';
 import { NgClass } from '@angular/common';
 import { isActive } from '@angular/router';
 import { PageType } from '../screen-center/screen-center';
@@ -11,6 +11,9 @@ import { MenuItem } from '../menu-item/menu-item';
   styleUrl: './nav-bar-left.scss',
 })
 export class NavBarLeft {
+  /** On small screens the menu is hidden off to the left; true slides it in. */
+  open = input(false);
+
   activePage: PageType = 'Movies';
   currentPage = output<PageType>();
   toggleOn: boolean = false;

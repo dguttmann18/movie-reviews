@@ -6,9 +6,32 @@
   align-content: center;
   background-color: #010132;
   width: 18rem;
-  height: calc(100vh);
+  // dvh = the height actually visible on phones, where the browser's address bar
+  // takes up part of the screen. Browsers that don't know dvh use the vh line.
+  height: 100vh;
+  height: 100dvh;
   position: fixed;
   color: white;
+  // Scroll inside the menu if a short screen can't fit every item.
+  overflow-y: auto;
+}
+
+// Small screens: hide the menu off the left edge, and slide it in when it's open.
+@media (max-width: 1024px) {
+  .nav-bar-left {
+    z-index: 1000;
+    transform: translateX(-100%);
+    // Hidden menu items can't be reached with Tab. visibility waits for the slide-out to finish.
+    visibility: hidden;
+    transition: transform 0.25s ease-out, visibility 0s 0.25s;
+
+    &.open {
+      transform: translateX(0);
+      visibility: visible;
+      transition: transform 0.25s ease-out;
+      box-shadow: 4px 0 16px rgba(0, 0, 0, 0.3);
+    }
+  }
 }
 
 .top-section {

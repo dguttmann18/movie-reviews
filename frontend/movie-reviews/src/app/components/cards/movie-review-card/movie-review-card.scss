@@ -1,6 +1,9 @@
 .movie-review-card {
   background-color: white;
-  width: calc(35vw);
+  // Fill the grid column the dashboard gives it. border-box keeps the padding and the
+  // 5px left border inside that width instead of adding to it.
+  box-sizing: border-box;
+  width: 100%;
   height: auto;
   padding: 1rem;
   border-radius: 1rem;
@@ -12,6 +15,7 @@
   display: flex;
   flex-direction: row;
   justify-content: space-between;
+  gap: 0.5rem;
 }
 
 .title {
@@ -19,15 +23,20 @@
   flex-direction: row;
   align-items: center;
   gap: 0.5rem;
+  // Allow the title to get narrower than its text, so long titles wrap instead of
+  // pushing the edit and expand icons out of the card.
+  min-width: 0;
 
   h3 {
     font-weight: bolder;
+    overflow-wrap: anywhere;
   }
 }
 
 .icon {
   width: 2.5rem;
   height: 2.5rem;
+  flex-shrink: 0;
 }
 
 .drop-down-icon {
@@ -42,13 +51,19 @@
   flex-direction: row;
   width: 100%;
   justify-content: space-between;
+  // On a narrow card, the right-hand item (rating, companies) moves to its own line.
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
 }
 
 .data-section {
   display: flex;
   flex-direction: row;
-  gap: calc(0.5vw);
+  // A fixed gap instead of 0.5vw, which became almost nothing on a phone.
+  gap: 0.5rem;
   align-items: center;
+  // Several company chips wrap onto extra lines instead of overflowing the card.
+  flex-wrap: wrap;
 }
 
 .data-icon {

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, HostListener, signal } from '@angular/core';
 import { NavBarLeft } from '../nav-bar-left/nav-bar-left';
 import { RouterOutlet } from '@angular/router';
 import { Footer } from '../footer/footer';
@@ -17,8 +17,22 @@ export class ScreenCenter {
   onDashboard: boolean = true;
   reviewId?: number;
 
+  /** Whether the slide-in menu is open. Only matters on small screens. */
+  menuOpen = signal(false);
+
   changePage(pageName: PageType) {
     this.currentPage = pageName;
+    // Picking a page on a phone should also close the menu, so the page is visible.
+    this.closeMenu();
+  }
+
+  toggleMenu() {
+    this.menuOpen.update((open) => !open);
+  }
+
+  @HostListener('document:keydown.escape')
+  closeMenu() {
+    this.menuOpen.set(false);
   }
 
   newReviewPage() {

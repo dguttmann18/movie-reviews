@@ -1,10 +1,26 @@
 <section class="screen-center">
-  <app-nav-bar-left (currentPage)="changePage($event)"/>
+  <app-nav-bar-left [open]="menuOpen()" (currentPage)="changePage($event)"/>
+
+  @if (menuOpen()) {
+    <div class="backdrop" (click)="closeMenu()"></div>
+  }
+
   <div class="main-section">
+    <header class="app-bar">
+      <button
+        class="menu-button"
+        type="button"
+        aria-label="Open menu"
+        [attr.aria-expanded]="menuOpen()"
+        (click)="toggleMenu()"
+      >
+        &#9776;
+      </button>
+      <span class="app-name">GuttRating</span>
+    </header>
+
     <app-toast></app-toast>
     <router-outlet/>
     <app-footer/>
   </div>
 </section>
-
-

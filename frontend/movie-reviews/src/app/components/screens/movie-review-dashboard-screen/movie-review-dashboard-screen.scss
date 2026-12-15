@@ -1,3 +1,11 @@
+// One width for the header, filters, result line and card grid, so their edges line up.
+// It fills the screen minus a 1rem gap on each side, but never grows past 80rem
+// (that is about two cards side by side).
+$content-width: min(calc(100% - 2rem), 80rem);
+
+// Below this width the header stacks and stops sticking to the top.
+$phone-breakpoint: 700px;
+
 .movie-screen {
   background-color: #f5f7f9;
   display: flex;
@@ -14,7 +22,8 @@
 .top-section {
   background-color: inherit;
   position: sticky;
-  top: 0;
+  // Stick just below the mobile top bar (0 on wide screens, where there is none).
+  top: var(--app-bar-height);
   z-index: 3;
   display: flex;
   flex-direction: column;
@@ -24,12 +33,21 @@
 }
 
 .screen-title {
-  width: 100%;
+  width: $content-width;
   height: auto;
+  padding: 1.5rem 0;
   font-size: 1.5rem;
   display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  // Middle column: the search bar, up to 40rem, shrinking when space is short.
+  // Side columns: equal shares of what's left, so the search bar stays centred.
+  grid-template-columns: 1fr minmax(0, 40rem) 1fr;
+  column-gap: 1.5rem;
   align-items: center;
+
+  // The search bar's own element is inline by default; block lets it fill its grid column.
+  app-search-bar {
+    display: block;
+  }
 
   button {
     justify-self: end;
@@ -41,15 +59,10 @@
     border: none;
     font-weight: bolder;
     cursor: pointer;
-    margin: 2rem;
   }
 
   button:hover {
     background-color: #fcbf5b;
-  }
-
-  h2 {
-    padding: 2rem;
   }
 }
 
@@ -64,9 +77,12 @@
 }
 
 .filter-container {
-  width: calc(40vw);
+  width: $content-width;
   display: flex;
   flex-direction: row;
+  // Let the toggles and sort control drop onto a second line when they don't fit.
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
   justify-content: space-between;
   align-items: center;
   padding-bottom: 1rem;
@@ -134,13 +150,17 @@
   //gap: 1.5rem;
   //margin-bottom: 1.5rem;
 
+  width: $content-width;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  // As many columns as fit, each at least 26rem wide (or the full width on a narrow
+  // phone). With the 80rem cap above, that means two columns on wide screens and one
+  // on small ones.
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
   gap: 1.5rem 2rem;
 }
 
 .result-summary {
-  width: calc(40vw);
+  width: $content-width;
   color: #444;
 }
 
@@ -183,5 +203,35 @@
   &:disabled {
     cursor: default;
     opacity: 0.6;
+  }
+}
+
+@media (max-width: $phone-breakpoint) {
+  // On a phone a sticky header would cover a large part of the screen, so let it scroll away.
+  .top-section {
+    position: static;
+  }
+
+  // Two rows: the title and button on top, the search bar across the full width below.
+  .screen-title {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'title button'
+      'search search';
+    row-gap: 0.75rem;
+    padding: 1rem 0;
+
+    h2 {
+      grid-area: title;
+    }
+
+    app-search-bar {
+      grid-area: search;
+    }
+
+    button {
+      grid-area: button;
+      height: 2.5rem;
+    }
   }
 }

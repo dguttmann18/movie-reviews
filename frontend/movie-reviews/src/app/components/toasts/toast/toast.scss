@@ -1,13 +1,14 @@
 .toast-container {
   position: fixed;
-  top: 20px;
-  right: 20px;
+  // Below the mobile top bar (which is 0 high on wide screens).
+  top: calc(var(--app-bar-height) + 1rem);
+  right: 1rem;
   z-index: 9999;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  max-width: 350px;
-  width: 100%;
+  // 350px wide, or the screen width minus 1rem each side on a phone.
+  width: min(350px, calc(100% - 2rem));
 }
 
 .toast {
