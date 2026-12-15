@@ -1,8 +1,11 @@
 <section class="movie-review-card">
   <div class="top-section">
     <div class="title">
-      <img class="icon" src="movies.png"/>
-      <h3>{{ this.data().title + " (" + this.data().yearOfRelease + ")" }}</h3>
+      <img class="icon" src="movies.png" />
+      <h3>
+        <app-highlight-text [text]="this.data().title" [term]="this.highlight()" />
+        ({{ this.data().yearOfRelease }})
+      </h3>
     </div>
 
     <div class="command-icon-section">
@@ -29,26 +32,29 @@
   @if (this.informationVisible()) {
     <div class="data-container">
       <div class="data-section">
-        <img class="data-icon" src="calendar.png"/>
-        <h4>{{ this.data().dateOfViewing | date:'dd MMM yyyy'}}</h4>
+        <img class="data-icon" src="calendar.png" />
+        <h4>{{ this.data().dateOfViewing | date:'dd MMM yyyy' }}</h4>
       </div>
 
       <div class="data-section">
-        <img class="data-icon" src="rating.png"/>
-        <h4>{{ this.data().rating + "/10" }}</h4>
+        <app-star-rating [rating]="this.data().rating" />
       </div>
     </div>
 
     <div class="data-container">
       <div class="data-section">
-        <img class="data-icon" src="location.png"/>
-        <h4>{{ this.data().location }}</h4>
+        <img class="data-icon" src="location.png" />
+        <h4>
+          <app-highlight-text [text]="this.data().location" [term]="this.highlight()" />
+        </h4>
       </div>
 
       <div class="data-section">
-        <img class="data-icon" src="company.png"/>
+        <img class="data-icon" src="company.png" />
         @for (company of this.data().company; track company) {
-          <h4 class="company-card">{{ company }}</h4>
+          <h4 class="company-card">
+            <app-highlight-text [text]="company" [term]="this.highlight()" />
+          </h4>
         }
       </div>
     </div>
@@ -57,8 +63,8 @@
   }
 
   @if (this.expanded()) {
-  <div class="review-section">
-    <pre>{{ this.data().review }}</pre>
-  </div>
-}
+    <div class="review-section">
+      <pre><app-highlight-text [text]="this.data().review" [term]="this.highlight()" /></pre>
+    </div>
+  }
 </section>

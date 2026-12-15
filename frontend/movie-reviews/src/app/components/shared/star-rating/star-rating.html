@@ -1,0 +1,7 @@
+<span class="star-rating" role="img" [attr.aria-label]="label()" [attr.title]="label()">
+  <span class="stars" aria-hidden="true">
+    <span class="empty">★★★★★</span>
+    <span class="filled" [style.width.%]="fillPercent()">★★★★★</span>
+  </span>
+  <span class="value" aria-hidden="true">{{ rating() ?? 0 }}/{{ max() }}</span>
+</span>

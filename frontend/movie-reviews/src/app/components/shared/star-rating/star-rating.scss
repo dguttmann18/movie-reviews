@@ -1,0 +1,33 @@
+.star-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.stars {
+  position: relative;
+  display: inline-block;
+  font-size: 1.2rem;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: nowrap;
+  // Use a font with a consistent star glyph so the half-star clip lines up.
+  font-family: Arial, sans-serif;
+}
+
+.empty {
+  color: #d6d6d6;
+}
+
+.filled {
+  position: absolute;
+  top: 0;
+  left: 0;
+  overflow: hidden;
+  color: #f5a623;
+}
+
+.value {
+  font-size: 0.8rem;
+  color: #666;
+}

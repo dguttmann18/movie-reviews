@@ -1,23 +1,22 @@
 .search-bar {
+  position: relative;
   display: flex;
   flex-direction: row;
   gap: 0.5rem;
   align-items: center;
-  //justify-content: flex-end;
-  width: 25rem;
+  width: calc(40vw);
   height: 1.1rem;
   background-color: white;
   padding: 0.5rem;
   border: black solid 1px;
-  border-radius: 0.5rem;
+  border-radius: 1rem;
 }
 
 .search-bar input {
-  width: 24rem;
+  width: 40rem;
   height: 1rem;
   border: none;
   outline: none;
-  //padding-top: 0.1rem;
 }
 
 .search-bar img {
@@ -26,10 +25,17 @@
 }
 
 .clear {
+  position: absolute;
+  right: 0;
+  top: 0;
   cursor: pointer;
   margin: 0;
   border-radius: 100%;
   font-weight: bold;
   padding: 0.3rem;
-  height: 1rem;
+
+  img {
+    height: 1.5rem;
+    width: 1.5rem;
+  }
 }

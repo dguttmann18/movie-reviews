@@ -21,7 +21,6 @@ public class MovieReviewResponse {
 
   private String location;
 
-  @JsonProperty("companyList")
   private List<String> company;
 
   private String review;
