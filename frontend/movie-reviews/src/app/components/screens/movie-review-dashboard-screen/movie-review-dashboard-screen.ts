@@ -30,7 +30,7 @@ export class MovieReviewDashboardScreen {
 
   newReviewClicked = output();
 
-  readonly pageSize = 3;
+  readonly pageSize = 10;
 
   searchValue = signal('');
   orderBy = signal<MovieReviewField>(MovieReviewField.DATE_OF_VIEWING);

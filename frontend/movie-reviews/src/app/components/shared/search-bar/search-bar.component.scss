@@ -12,6 +12,12 @@
   border-radius: 1rem;
 }
 
+.search-bar:focus-within {
+  outline: 2px solid orange;
+  border: orange;
+  outline-offset: 2px;
+}
+
 .search-bar input {
   width: 40rem;
   height: 1rem;
