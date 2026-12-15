@@ -1,8 +1,8 @@
-<div class="toast-container">
+<div class="toast-container" role="status" aria-live="polite">
   @for (toast of toasts(); track toast.id) {
-    <div class="toast" [ngClass]="toast.type">
+    <div class="toast" [class]="'toast ' + toast.type">
       <span class="toast-message">{{ toast.message }}</span>
-      <button class="close-btn" (click)="remove(toast.id)">&times</button>
+      <button class="close-btn" type="button" aria-label="Dismiss" (click)="remove(toast.id)">&times;</button>
     </div>
   }
 </div>
