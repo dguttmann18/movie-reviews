@@ -1,63 +1,87 @@
 <section class="movie-screen">
-  <div class="screen-title">
-    <h2>Movies</h2>
-  </div>
 
-  <div class="search-bar-container">
-    <button (click)="this.newReviewSubmit()">+ New Review</button>
-    <app-search-bar (value)="runSearch($event)"/>
-  </div>
 
-  <div class="search-bar-container">
-    <app-toggle
-      label="Show Information: "
-      [initialValue]="this.showInformation"
-      (value)="this.toggleShowInformation($event)"
-    />
+  <div class="top-section">
+    <div class="screen-title">
+      <h2>Movies</h2>
+      <app-search-bar (value)="runSearch($event)" />
+      <button (click)="this.newReviewSubmit()">+ New Review</button>
+    </div>
 
-    <app-toggle
-      label="Show Reviews: "
-      [initialValue]="this.showReviews"
-      (value)="this.toggleShowReviews($event)"
-    />
-
-    <div class="sort-by-container">
-      <label>Sort by:</label>
-      <select #sortBy [value]="orderBy()" (change)="this.changeOrderBy(sortBy.value)">
-        <option value="title">Title</option>
-        <option value="yearOfRelease">Year of Release</option>
-        <option value="dateOfViewing">Date of Viewing</option>
-        <option value="location.name">Location</option>
-        <option value="rating">Rating</option>
-      </select>
-      <img
-        src="up.png"
-        [ngClass]="isAscending() ? '' : 'descending'"
-        (click)="changeSortDirection()"
+    <div class="filter-container">
+      <app-toggle
+        label="Show Details: "
+        [initialValue]="this.showInformation"
+        (value)="this.toggleShowInformation($event)"
       />
+
+      <app-toggle
+        label="Expand all reviews: "
+        [initialValue]="this.showReviews"
+        (value)="this.toggleShowReviews($event)"
+      />
+
+      <div class="sort-by-container">
+        <label>Sort by:</label>
+        <select #sortBy [value]="orderBy()" (change)="this.changeOrderBy(sortBy.value)">
+          <option value="title">Title</option>
+          <option value="yearOfRelease">Year of Release</option>
+          <option value="dateOfViewing">Date of Viewing</option>
+          <option value="location.name">Location</option>
+          <option value="rating">Rating</option>
+        </select>
+        <img
+          src="up.png"
+          [ngClass]="isAscending() ? '' : 'descending'"
+          (click)="changeSortDirection()"
+        />
+      </div>
     </div>
   </div>
 
+
+  @if (searchTerm() && !initialLoad()) {
+    <p class="result-summary" aria-live="polite">
+      {{ totalElements() }} {{ totalElements() === 1 ? 'result' : 'results' }} for
+      <strong>“{{ searchTerm() }}”</strong>
+    </p>
+  }
+
   <div class="movie-review-card-container">
-    @for(movie of this.movieReviews(); track movie.id) {
-      <app-movie-review-card
-        [data]="movie"
-        [informationVisible]="this.showInformation"
-        [isExpanded]="this.showReviews"
-      />
-    } @empty {
-      <p>No movie reviews found.</p>
+    @if (initialLoad()) {
+      <p class="list-message">Loading reviews…</p>
+    } @else {
+      @for (movie of this.movieReviews(); track movie.id) {
+        <app-movie-review-card
+          [data]="movie"
+          [informationVisible]="this.showInformation"
+          [isExpanded]="this.showReviews"
+          [highlight]="searchTerm()"
+        />
+      } @empty {
+        @if (!loadError()) {
+          <p class="list-message">
+            {{ searchTerm() ? 'No movie reviews match your search.' : 'No movie reviews yet.' }}
+          </p>
+        }
+      }
     }
   </div>
 
-  @if (reviewPage(); as page) {
-    @if (page.totalPages > 1) {
-      <div class="pagination">
-        <button (click)="previousPage()" [disabled]="page.first">‹ Previous</button>
-        <span>Page {{ page.number + 1 }} of {{ page.totalPages}}</span>
-        <button (click)="nextPage()" [disabled]="page.last">Next ›</button>
-      </div>
-    }
+  @if (loadError()) {
+    <div class="list-footer">
+      <p class="list-message error">Couldn't load reviews. Is the server running?</p>
+      <button class="load-more" (click)="loadMore()">Try again</button>
+    </div>
+  } @else if (movieReviews().length > 0) {
+    <div class="list-footer">
+      <p class="list-count">Showing {{ movieReviews().length }} of {{ totalElements() }}</p>
+      @if (hasMore()) {
+        <button class="load-more" (click)="loadMore()" [disabled]="loading()">
+          {{ loading() ? 'Loading…' : 'Load more' }}
+        </button>
+      }
+    </div>
   }
 
 </section>

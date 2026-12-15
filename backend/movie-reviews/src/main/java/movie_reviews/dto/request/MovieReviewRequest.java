@@ -18,7 +18,6 @@ public class MovieReviewRequest {
 
   private String location;
 
-  @JsonProperty("companyList")
   private String[] company;
 
   private String review;

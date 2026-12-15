@@ -1,14 +1,22 @@
 import { Component, computed, inject, output, signal } from '@angular/core';
 import { MovieService } from '../../../services/movie.service';
-import { MovieReviewField } from '../../../models/review.model';
+import { MovieReview, MovieReviewField } from '../../../models/review.model';
 import { ReactiveFormsModule } from '@angular/forms';
 import { SearchBar } from '../../shared/search-bar/search-bar.component';
 import { Router } from '@angular/router';
 import { MovieReviewCard } from '../../cards/movie-review-card/movie-review-card';
 import { Toggle } from '../../shared/toggle/toggle';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { switchMap } from 'rxjs';
+import { catchError, EMPTY, exhaustMap, finalize, scan, startWith, Subject, switchMap, tap } from 'rxjs';
 import { NgClass } from '@angular/common';
+
+interface ReviewList {
+  reviews: MovieReview[];
+  totalElements: number;
+  last: boolean;
+}
+
+const EMPTY_LIST: ReviewList = { reviews: [], totalElements: 0, last: true };
 
 @Component({
   selector: 'app-movie-review-dashboard-screen',
@@ -22,29 +30,69 @@ export class MovieReviewDashboardScreen {
 
   newReviewClicked = output();
 
-  readonly pageSize = 10;
+  readonly pageSize = 3;
 
   searchValue = signal('');
   orderBy = signal<MovieReviewField>(MovieReviewField.DATE_OF_VIEWING);
   isAscending = signal(true);
-  pageIndex = signal(0);
 
-  private query = computed(() => ({
-    search: this.searchValue().trim(),
+  /** The trimmed search term, used for the request, the result count and highlighting. */
+  searchTerm = computed(() => this.searchValue().trim());
+
+  loading = signal(false);
+  loadError = signal(false);
+
+  private loadMore$ = new Subject<void>();
+
+  private filters = computed(() => ({
+    search: this.searchTerm(),
     sort: `${this.orderBy()},${this.isAscending() ? 'asc' : 'desc'}`,
-    page: this.pageIndex(),
   }));
 
-  reviewPage = toSignal(
-    toObservable(this.query).pipe(
-      switchMap((q) => this.movieService.getMovieReviews({ ...q, size: this.pageSize })),
+  /**
+   * Whenever the search or sort changes, start again from page 0. Each "Load more" click
+   * fetches the next page and appends it. exhaustMap ignores clicks while a page is loading.
+   */
+  private reviewList = toSignal(
+    toObservable(this.filters).pipe(
+      switchMap((filters) => {
+        let nextPage = 0;
+
+        return this.loadMore$.pipe(
+          startWith(undefined),
+          exhaustMap(() => {
+            this.loading.set(true);
+            this.loadError.set(false);
+            return this.movieService
+              .getMovieReviews({ ...filters, page: nextPage, size: this.pageSize })
+              .pipe(
+                tap(() => nextPage++),
+                catchError(() => {
+                  this.loadError.set(true);
+                  return EMPTY;
+                }),
+                finalize(() => this.loading.set(false)),
+              );
+          }),
+          scan(
+            (list, page): ReviewList => ({
+              reviews: [...list.reviews, ...page.content],
+              totalElements: page.totalElements,
+              last: page.last,
+            }),
+            EMPTY_LIST,
+          ),
+        );
+      }),
     ),
   );
 
-  movieReviews = computed(() => this.reviewPage()?.content ?? []);
+  movieReviews = computed(() => this.reviewList()?.reviews ?? []);
+  totalElements = computed(() => this.reviewList()?.totalElements ?? 0);
+  hasMore = computed(() => !(this.reviewList()?.last ?? true));
+  /** True until the first page for the current filters has arrived. */
+  initialLoad = computed(() => this.reviewList() === undefined && !this.loadError());
 
-  expanded: boolean = true;
-  toggleLabel: string = 'Collapse';
   showInformation: boolean = true;
   showReviews: boolean = false;
 
@@ -56,32 +104,25 @@ export class MovieReviewDashboardScreen {
     this.showReviews = value;
   }
 
-  toggleExpanded(): void {
-    this.expanded = !this.expanded;
-    this.toggleLabel = this.toggleLabel === 'Collapse' ? 'Expand' : 'Collapse';
-  }
-
   changeOrderBy(field: string) {
     this.orderBy.set(field as MovieReviewField);
-    this.pageIndex.set(0);
   }
 
   changeSortDirection(): void {
     this.isAscending.update((value) => !value);
-    this.pageIndex.set(0);
   }
 
   runSearch(value: string) {
+    // The search bar can send the same term twice (Enter, then the debounce); don't reload for that.
+    if (value.trim() === this.searchTerm()) {
+      return;
+    }
     this.searchValue.set(value);
-    this.pageIndex.set(0);
   }
 
-  previousPage() {
-    if (!this.reviewPage()?.first) this.pageIndex.update((p) => p - 1);
-  }
-
-  nextPage() {
-    if (!this.reviewPage()?.last) this.pageIndex.update((p) => p + 1);
+  /** Also used for "Try again": a failed request doesn't advance the page, so this retries it. */
+  loadMore() {
+    this.loadMore$.next();
   }
 
   newReviewSubmit() {
