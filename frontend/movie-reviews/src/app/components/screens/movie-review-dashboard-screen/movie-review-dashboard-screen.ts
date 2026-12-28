@@ -19,7 +19,7 @@ interface ReviewList {
 const EMPTY_LIST: ReviewList = { reviews: [], totalElements: 0, last: true };
 
 @Component({
-  selector: 'app-movie-review-dashboard-screen',
+  selector: 'app-movie-review-dashboard-screen-screen',
   imports: [ReactiveFormsModule, SearchBar, MovieReviewCard, Toggle, NgClass],
   templateUrl: './movie-review-dashboard-screen.html',
   styleUrl: './movie-review-dashboard-screen.scss',

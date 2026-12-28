@@ -1,3 +1,7 @@
+// Below this width the sidebar becomes a slide-in menu. Keep it in sync with
+// nav-bar-left.scss and the --app-bar-height rule in styles.scss.
+$menu-breakpoint: 1024px;
+
 .screen-center {
   display: flex;
   flex-direction: row;
@@ -10,7 +14,77 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  width: calc(100vw - 18rem);
+  // Always at least as tall as the screen, so a page can fill the space between the
+  // top bar and the footer. (dvh is the visible height on phones; the vh line is a
+  // fallback for browsers that don't know dvh.)
+  min-height: 100vh;
+  min-height: 100dvh;
+  // Take whatever width is left next to the 18rem sidebar. (100vw would include the
+  // scrollbar and make the page slightly too wide.)
+  flex: 1;
+  min-width: 0;
   margin-left: 18rem;
+}
+
+// Push the footer to the bottom of the screen on short pages. (This replaces
+// justify-content: space-between, which spread leftover space between every child.)
+app-footer {
+  margin-top: auto;
+}
+
+// Top bar with the menu button. Hidden on wide screens, where the sidebar is always visible.
+.app-bar {
+  display: none;
+}
+
+.backdrop {
+  display: none;
+}
+
+@media (max-width: $menu-breakpoint) {
+  .main-section {
+    margin-left: 0;
+  }
+
+  .app-bar {
+    position: sticky;
+    top: 0;
+    z-index: 900;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: var(--app-bar-height);
+    padding: 0 1rem;
+    background-color: #010132;
+    color: white;
+  }
+
+  .menu-button {
+    width: 2.5rem;
+    height: 2.5rem;
+    background: none;
+    border: none;
+    border-radius: 0.5rem;
+    color: inherit;
+    font-size: 1.5rem;
+    cursor: pointer;
+
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+  }
+
+  .app-name {
+    font-weight: bold;
+    font-size: 1.1rem;
+  }
+
+  // Dark see-through layer behind the open menu. Clicking it closes the menu.
+  .backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background-color: rgba(0, 0, 0, 0.4);
+  }
 }

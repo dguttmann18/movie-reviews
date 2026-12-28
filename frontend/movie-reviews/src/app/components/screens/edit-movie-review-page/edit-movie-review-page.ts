@@ -14,6 +14,8 @@ import { FormControl, FormGroup, FormsModule, ReactiveFormsModule } from '@angul
 import { OptionTag } from '../../option-tag/option-tag.component';
 import { MovieService } from '../../../services/movie.service';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { ToastService } from '../../../services/toast.service';
+import { errorMessage } from '../../../utils/http-error';
 
 @Component({
   selector: 'app-edit-movie-review-page',
@@ -24,6 +26,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 export class EditMovieReviewPage {
   private router = inject(Router);
   private movieService = inject(MovieService);
+  private toastService = inject(ToastService);
 
   data = input<MovieReview>();
 
@@ -79,11 +82,12 @@ export class EditMovieReviewPage {
 
     if (existingReview) {
       this.movieService.updateReview(review).subscribe({
-        next: () => {
+        next: (saved) => {
+          this.toastService.show(`"${saved.title}" was updated.`, 'success');
           this.router.navigate(['movies']);
         },
         error: (error) => {
-          console.error('Failed to update review', error);
+          this.toastService.show(`Review update failed. ${errorMessage(error)}`, 'error', 5000);
         },
       });
 
@@ -91,11 +95,12 @@ export class EditMovieReviewPage {
     }
 
     this.movieService.createReview(review).subscribe({
-      next: () => {
+      next: (saved) => {
+        this.toastService.show(`"${saved.title}" was saved.`, 'success');
         this.router.navigate(['movies']);
       },
       error: (error) => {
-        console.error('Failed to create review', error);
+        this.toastService.show(`Review saving failed. ${errorMessage(error)}`, 'error', 5000);
       },
     });
   }

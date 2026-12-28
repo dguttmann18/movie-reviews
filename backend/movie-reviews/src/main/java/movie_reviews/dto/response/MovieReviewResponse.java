@@ -2,6 +2,7 @@ package movie_reviews.dto.response;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import lombok.Data;
+import movie_reviews.domain.Category;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -18,6 +19,8 @@ public class MovieReviewResponse {
   private LocalDate dateOfViewing;
 
   private double rating;
+
+  private Category category;
 
   private String location;
 

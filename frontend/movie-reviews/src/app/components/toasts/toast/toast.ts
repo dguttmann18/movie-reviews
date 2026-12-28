@@ -1,12 +1,11 @@
 import { Component, inject } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import { ToastService } from '../../../services/toast.service';
 
 @Component({
   selector: 'app-toast',
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './toast.html',
-  styleUrls: ['./toast.scss']
+  styleUrls: ['./toast.scss'],
 })
 export class Toast {
   toastService = inject(ToastService);

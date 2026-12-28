@@ -39,15 +39,23 @@ $soft-border: 1px solid rgb(232, 228, 246);
   box-sizing: border-box;
 }
 
+// The page's own element grows to fill the space the layout leaves between the top
+// bar and the footer, and passes that height on to .edit-movie-screen.
+:host {
+  @extend %column;
+  flex: 1;
+}
+
 .edit-movie-screen {
   @extend %column;
   background: $tint;
+  // Fill that space, then centre the back link and form vertically inside it.
+  // If the form is taller than the space, the page simply grows and scrolls.
+  flex: 1;
   justify-content: center;
-  margin: auto;
+  margin: 0 auto;
   padding: clamp(1rem, 3vw, 2rem) clamp(1rem, 4vw, 2rem);
   width: $container-width;
-  // 100dvh (dynamic viewport height) accounts for mobile browser chrome.
-  min-height: 100dvh;
   overflow-x: hidden;
   gap: clamp(0.75rem, 2vw, 1.5rem);
   container: edit-screen / inline-size;

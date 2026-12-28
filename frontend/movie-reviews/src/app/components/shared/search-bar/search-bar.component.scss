@@ -4,10 +4,15 @@
   flex-direction: row;
   gap: 0.5rem;
   align-items: center;
-  width: calc(40vw);
-  height: 1.1rem;
+  // Fill whatever space the page gives the search bar. border-box counts the padding
+  // and border inside the width, so 100% never overflows.
+  box-sizing: border-box;
+  width: 100%;
+  height: 2.25rem;
   background-color: white;
   padding: 0.5rem;
+  // Room on the right for the clear (x) button, so typed text never runs under it.
+  padding-right: 2.25rem;
   border: black solid 1px;
   border-radius: 1rem;
 }
@@ -19,7 +24,9 @@
 }
 
 .search-bar input {
-  width: 40rem;
+  // Take all the space left after the magnifying glass, however wide the bar is.
+  flex: 1;
+  min-width: 0;
   height: 1rem;
   border: none;
   outline: none;
@@ -32,13 +39,16 @@
 
 .clear {
   position: absolute;
-  right: 0;
-  top: 0;
+  right: 0.25rem;
+  // Centre the button vertically, whatever the bar's height.
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
   cursor: pointer;
   margin: 0;
   border-radius: 100%;
   font-weight: bold;
-  padding: 0.3rem;
+  padding: 0.2rem;
 
   img {
     height: 1.5rem;

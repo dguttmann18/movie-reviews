@@ -1,13 +1,14 @@
 .toast-container {
   position: fixed;
-  top: 20px;
-  right: 20px;
+  // Below the mobile top bar (which is 0 high on wide screens).
+  top: calc(var(--app-bar-height) + 1rem);
+  right: 1rem;
   z-index: 9999;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  max-width: 350px;
-  width: 100%;
+  // 350px wide, or the screen width minus 1rem each side on a phone.
+  width: min(350px, calc(100% - 2rem));
 }
 
 .toast {
@@ -18,7 +19,7 @@
   border-radius: 6px;
   color: #fff;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  font-family: Arial sans-serif;
+  font-family: Arial, sans-serif;
   font-size: 14px;
   animation: slideIn 0.3s ease-out;
 }
