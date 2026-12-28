@@ -40,9 +40,10 @@ public class MovieReviewMapper {
     response.setRating(review.getRating());
     response.setLocation(review.getLocation() != null ? review.getLocation().getName() : null);
     response.setCompany(review.getCompany().stream()
-      .map(Company::getName)
-      .collect(Collectors.toList()));
+            .map(Company::getName)
+            .collect(Collectors.toList()));
     response.setReview(review.getReview());
+    response.setCategory(review.getCategory());
     return response;
   }
 
@@ -64,6 +65,8 @@ public class MovieReviewMapper {
     review.setLocation(resolveLocation(request.getLocation()));
     review.setCompany(resolveCompanies(request.getCompany()));
     review.setReview(request.getReview());
+    if (request.getCategory() != null)
+      review.setCategory(request.getCategory());
   }
 
   private Location resolveLocation(String name) {
@@ -71,7 +74,7 @@ public class MovieReviewMapper {
       return null;
     }
     return locationRepository.findByName(name)
-      .orElseGet(() -> locationRepository.save(newLocation(name)));
+            .orElseGet(() -> locationRepository.save(newLocation(name)));
   }
 
   private Set<Company> resolveCompanies(String[] names) {
@@ -79,14 +82,14 @@ public class MovieReviewMapper {
       return new HashSet<>();
     }
     return Arrays.stream(names)
-      .filter(name -> name != null && !name.isBlank())
-      .map(this::resolveCompany)
-      .collect(Collectors.toSet());
+            .filter(name -> name != null && !name.isBlank())
+            .map(this::resolveCompany)
+            .collect(Collectors.toSet());
   }
 
   private Company resolveCompany(String name) {
     return companyRepository.findByName(name)
-      .orElseGet(() -> companyRepository.save(newCompany(name)));
+            .orElseGet(() -> companyRepository.save(newCompany(name)));
   }
 
   private Location newLocation(String name) {

@@ -2,6 +2,8 @@ import { Routes } from '@angular/router';
 import { MovieReviewDashboardScreen } from './components/screens/movie-review-dashboard-screen/movie-review-dashboard-screen';
 import { EditMovieReviewPage } from './components/screens/edit-movie-review-page/edit-movie-review-page';
 import { movieReviewResolver } from './resolvers/movie-review.resolver';
+import { DashboardScreen } from './components/screens/dashboard-screen/dashboard-screen.component';
+import { movieStats } from './data/dashboard-card.data';
 
 export const routes: Routes = [
   {
@@ -11,17 +13,14 @@ export const routes: Routes = [
   },
   {
     path: 'dashboard',
-    component: MovieReviewDashboardScreen,
+    component: DashboardScreen,
     data: {
-      screenName: 'Movies',
-    },
+      movieStats: movieStats,
+    }
   },
   {
     path: 'movies',
     component: MovieReviewDashboardScreen,
-    data: {
-      screenName: 'Movies',
-    },
   },
   {
     path: 'movies/new',

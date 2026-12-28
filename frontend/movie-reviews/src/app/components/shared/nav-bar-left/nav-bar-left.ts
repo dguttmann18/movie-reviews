@@ -14,7 +14,7 @@ export class NavBarLeft {
   /** On small screens the menu is hidden off to the left; true slides it in. */
   open = input(false);
 
-  activePage: PageType = 'Movies';
+  activePage: PageType = 'Dashboard';
   currentPage = output<PageType>();
   toggleOn: boolean = false;
 

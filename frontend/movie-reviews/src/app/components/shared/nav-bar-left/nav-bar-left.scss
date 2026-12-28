@@ -53,13 +53,14 @@
 
 .body {
   font-size: 12px;
+  text-wrap: pretty;
 }
 
 .pages {
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-family: "AppleGothic";
+  font-family: "AppleGothic", serif;
   //margin-left: 0.5rem;
 }
 

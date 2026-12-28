@@ -24,6 +24,10 @@ public class MovieReview extends BaseEntity {
 
   private double rating;
 
+  @Enumerated(EnumType.STRING)
+  @Column(nullable = false, columnDefinition = "varchar(16) default 'MOVIE'")
+  private Category category = Category.MOVIE;
+
   @ManyToMany()
   @JoinTable(
     name = "review_company",

@@ -2,6 +2,7 @@ package movie_reviews.web;
 
 import lombok.extern.slf4j.Slf4j;
 import movie_reviews.exception.InvalidSortException;
+import movie_reviews.exception.InvalidStatsRangeException;
 import movie_reviews.exception.MovieReviewNotFoundException;
 import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.http.HttpStatus;
@@ -28,6 +29,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
   public ProblemDetail handleUnknownProperty(PropertyReferenceException ex) {
     return problem(HttpStatus.BAD_REQUEST, "Invalid sort",
             "Unknown property '" + ex.getPropertyName() + "'.");
+  }
+
+  @ExceptionHandler(InvalidStatsRangeException.class)
+  public ProblemDetail handleInvalidStatsRange(InvalidStatsRangeException ex) {
+    return problem(HttpStatus.BAD_REQUEST, "Invalid date range", ex.getMessage());
   }
 
   @ExceptionHandler(Exception.class)
